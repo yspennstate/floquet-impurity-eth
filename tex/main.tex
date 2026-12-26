@@ -1,0 +1,959 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\SE}{\operatorname{SE}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calA}{\mathcal{A}}
+
+\title{An Entropy Bound and Optimal Variance Laws for Eigenstates at a Floquet Impurity}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite quantum impurity coupled to a dual-unitary lead can be correlated with every incoming spin in a stationary state, and each copy of the input correlation carries a conditional-entropy cost. We prove a finite-volume relative-entropy inequality establishing exponential weak eigenstate thermalization (ETH) in every Floquet eigenbasis if and only if the single-collision channel has only scalar fixed points. For a fermionic exchange defect we determine the exact weak-coupling crossover law and large-deviation rate, and on inhomogeneous dual-unitary rings we prove simultaneous weak ETH on logarithmic intervals. We upgrade the dual-unitary entropy bound to full length $N$; for imperfect open leads with bond channel norms at most $e$, we prove effective length $\Theta(\min(N,e^{-1}))$, the exact maximum transverse variance over all leads and bases, a strict longitudinal obstruction, the sharp Gaussian order $N^{-1}+e^{2}\log(1/e)$ via Rudin--Shapiro resonances, and Gaussian longitudinal fixed-threshold decay at scale $\min(N,e^{-2})$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Understanding how individual eigenstates of an isolated, deterministic many-body Floquet unitary reproduce thermal expectation values at a local probe is a central problem in mathematical physics and quantum information. Dual-unitary (DU) brickwork circuits provide an analytically tractable setting in which dynamical two-point correlations collapse onto light rays (Bertini, Kos, and Prosen~\cite{BKP19}), finite baths induce unital boundary channels (Kos, Prosen, and Bertini~\cite{KPB21}), and open SWAP chains with a boundary interaction exhibit boundary chaos (Fritzsch and Prosen~\cite{FP21b}). Prior eigenstate analyses have controlled asymptotic spectral functions for extensive sums of local operators (Fritzsch and Prosen~\cite{FP21a}), partial spectral form factors (Fritzsch, Kieler, and B\"acker~\cite{FKB24}), higher-order influence-matrix probes of full ETH (Alves, Fritzsch, and Claeys~\cite{AFC25}; Fritzsch, Alves, Rampp, and Claeys~\cite{FARC25}), translation-invariant spatial averages (Mori~\cite{Mori16}; {\L}yd{\.z}ba et al.~\cite{Lydzba24}), and microcanonical open-system participation ratios (Ptaszy\'nski and Esposito~\cite{PE24}). At the same time, explicit many-body scar embeddings (Logari\'c et al.~\cite{Logaric23}) and vacuum eigenstates rule out strong ETH in deterministic impurity models even when the bath is maximally scrambling.
+
+None of those results directly answers a basic finite-volume question: given a single deterministic Floquet operator $F$ coupling a finite impurity block $S$ to an open or ring lead of length $N$—without disorder, spectral-spacing hypotheses, or translation invariance—what is the exact worst-case fraction of orthonormal Floquet eigenvectors whose local reduced state $\rho_S$ departs from the maximally mixed state $\tau_d = I_d/d$, and how sharply does that bound survive when every bond in the lead departs from exact dual unitarity?
+
+We resolve that question across exact DU leads, inhomogeneous DU rings, and arbitrary imperfect leads governed by a bondwise same-site channel norm $\delta_j \le e_j$, organized as follows:
+\begin{enumerate}
+\item \textbf{Stationary entropy cost and exact weak-ETH criterion (Theorems~\ref{thm:entropy} and~\ref{thm:criterion}).} Every $F$-invariant density matrix $\rho$ obeys a finite-volume conditional-entropy inequality (Theorem~\ref{thm:entropy}). Applying it to uniform mixtures of orthogonal eigenvectors establishes that uniform exponential weak ETH at $S$ across all Floquet eigenbases holds if and only if the single-collision channel $\Phi$ has only scalar fixed matrices (Theorem~\ref{thm:criterion}).
+\item \textbf{Exchange defect, fermionic crossover, and phase switch (Theorems~\ref{thm:exchange} and~\ref{thm:crossover}, Proposition~\ref{prop:switch}).} For a qubit exchange defect $G_\theta$ with survival amplitude $c = \cos\theta$, Theorem~\ref{thm:exchange} yields sharp exponential tails in the binary relative entropy $I(m)$ and a finite-time witness requiring no DU assumption. On a fermionic SWAP lead, Theorem~\ref{thm:crossover} solves the exact finite-size spectrum, identifies the weak-coupling scale $h_N = N(1-c)$, derives the explicit non-Gaussian crossover distribution at $h_N \to h \in (0,\infty)$, and computes the exact large-deviation rate function $J(m)$ in the double limit $h_N\to\infty$, $c\to 1$. Proposition~\ref{prop:switch} exhibits a single-site phase switch $\beta \in \{0,\pi\}$ with identical early correlations $C_\beta(t)=c^{2t}$ ($t\le N$) yet $O(1/L)$ contrast $\Delta_L = 4c^L(1-c^2)$ (peaking near $8/(\mathrm{e}L) \approx 2.94/L$) at first return and distinct zero-coupling variances ($1$ versus $1/2$).
+\item \textbf{Inhomogeneous dual-unitary rings (Theorem~\ref{thm:ring}).} A two-sided version of the entropy bound yields exact finite-time block reset $\Phi^b(x) = \tau_{q^{2b}}\Tr x$, simultaneous weak ETH on all intervals of length at most $(\tfrac{1}{2}-\gamma)\log_q L$ without spatial periodicity, and quantitative stability under local gate perturbations $\|G - G_*\|_\infty \le e$.
+\item \textbf{Imperfect open leads and exact worst-case transverse variance (Theorems~\ref{thm:prefix} and~\ref{thm:transverse}, Corollary~\ref{cor:allbasis}).} Because an open brickwork circuit crosses each spatial cut exactly once per period, prefix entropies and prefix Hilbert--Schmidt norms are independent of the intra-period time slice. Combining this invariance with the weighted logarithmic-Hessian bound of Gao and Rouz\'e~\cite{GR21} (see also LaRacuente~\cite{LaR19}), Theorem~\ref{thm:prefix} upgrades the DU entropy cost to full length $T=N$ and establishes optimal scaling $\min(N,1/e)$ under uniform bond errors $\delta_j \le e$. Theorem~\ref{thm:transverse} determines the exact maximum transverse diagonal variance $\max V_X = \max V_Y = w = [1 + R(c)H]^{-1}$ over \emph{all} leads (including interacting gates) with $\delta_j \le e_j$ and all eigenbases ($N\ge 2$), attained by a localized reflection mode. Corollary~\ref{cor:allbasis} shows that a small common bath phase forces failure of weak ETH ($V_Z \ge w_\infty^2/16$) in \emph{every} eigenbasis at every size for any fixed positive error $0<e\le c<1$.
+\item \textbf{Longitudinal obstruction, sharp Gaussian $N^{-1}+e^2\log(1/e)$ law, and fixed-threshold scale (Theorems~\ref{thm:longobst}--\ref{thm:threshold}, Corollary~\ref{cor:singleprof}).} Theorem~\ref{thm:longobst} proves a strict longitudinal obstruction below $[1+R(c^2)H]^{-1}$ whenever $0<c<1$, $0\le e_1<1$, and either $N=2$ or $N\ge 3$ with $e_2>0$. Using an exact alternating-Laurent Gram determinant (cf.\ Simon~\cite{Simon06}), Theorems~\ref{thm:free} and~\ref{thm:pairing} solve the exact zero-cap optimization over all free and $\SO(4)$ Majorana Gaussian leads (Jozsa and Miyake~\cite{JM08}) in closed form—showing a leading asymptotic gap $2c^2/[(1-c^2)^2 N^2] + O_c(N^{-3})$ below the general DU ceiling—and bound the positive-cap maximum by $O_c(N^{-1}+e^2\log(1/e))$. Theorem~\ref{thm:rs} and Corollary~\ref{cor:singleprof} match this order from below along a \emph{single} infinite number-conserving lead built from Rudin--Shapiro signed frequency groups (Balister~\cite{Bal19}), simultaneously in every eigenbasis at every truncation $N\ge 2$. Conversely, for Gaussian leads and the longitudinal observable $Z_0$, Theorem~\ref{thm:threshold} combines Majorana skew-block decomposition with a random-phase CMV transfer integral (Killip and Stoiciu~\cite{KS06}; Chhaibi and Najnudel~\cite{ChhaibiNajnudel19}) to prove that fixed-threshold counts ($0<m<1$) obey $\exp(-B_{c,m} J_*) \le \Pr(\pm z_j \ge m) \le C_{c,m}\exp(-a_{c,m} J_*)$ at scale $J_* = \min(N, e^{-2})$, with no logarithm.
+\end{enumerate}
+
+Section~\ref{sec:protocol} formulates concrete superconducting-qubit protocols calibrated to the tunable $\mathrm{fSim}$ gate benchmarks of Foxen et al.~\cite{Foxen20}, Section~\ref{sec:numerics} summarizes our independent \texttt{python-flint} ARB constant certifications and finite-size numerical checks, and Section~\ref{sec:open} collects open problems, including the exact scaling of the general interacting longitudinal variance between $O(e)$ and $e^2\log(1/e)$.
+
+\section{Geometry and the stationary entropy inequality}\label{sec:geometry}
+
+Let $S$ be a finite impurity block of Hilbert-space dimension $d \ge 2$ at the left end of a chain, and let lead sites $1,\ldots,N$ each have local dimension $q \ge 2$, with $N \ge 1$. Write $D = d q^N$ for the total dimension and $\tau_r = I_r/r$ for the maximally mixed state on $\C^r$. One Floquet period, acting on states from right to left, is
+\begin{equation}\label{eq:period}
+F = G W,\qquad W = E O,\qquad
+O = \prod_{\substack{1 \le j < N\\ j\text{ odd}}} W_{j,j+1},\qquad
+E = \prod_{\substack{1 \le j < N\\ j\text{ even}}} W_{j,j+1}.
+\end{equation}
+The fixed unitary $G$ acts on $S \cup \{1\}$ and may incorporate arbitrary internal dynamics of the block $S$. The lead gates $W_{j,j+1}$ may vary arbitrarily from bond to bond. In Sections~\ref{sec:geometry}--\ref{sec:ring} we impose the left-depolarizing dual-unitarity condition
+\begin{equation}\label{eq:du}
+\Tr_{j+1}\!\big[W_{j,j+1}^\dagger (B \otimes I_q) W_{j,j+1}\big] = 0
+\qquad (\Tr B = 0).
+\end{equation}
+In matrix elements $W_{ab,ij}$, the left-hand side of~\eqref{eq:du} has entries $\sum_{a,a',b,j} \overline{W_{ab,ij}}\,B_{aa'}\,W_{a'b,kj}$ with $i,k$ free; unitarity of the reshuffled matrix with row index $(a,i)$ and column index $(b,j)$ evaluates this to $\delta_{ik}\Tr B$, verifying~\eqref{eq:du} for every dual-unitary gate (including ordinary SWAP and SWAP dressed with arbitrary diagonal phases). No dual-unitarity restriction is placed on $G$.
+
+For a state $\rho$ on $S \cup \{1,\ldots,N\}$, let $\sigma = \rho_S$ be its impurity marginal and let $\eta = (W \rho W^\dagger)_{S,1}$ be the two-body marginal immediately before the collision $G$. Define the single-collision impurity channel and light-cone step count by
+\begin{equation}\label{eq:phi_T}
+\Phi(x) = \Tr_1\!\big[G(x \otimes \tau_q) G^\dagger\big],\qquad
+T = \lceil N/2 \rceil.
+\end{equation}
+All entropies are in nats: $S(x) = -\Tr(x \log x)$, and $D(x\|y) = \Tr[x(\log x - \log y)]$ when $\operatorname{supp}(x) \subseteq \operatorname{supp}(y)$ and $+\infty$ otherwise. (The Hilbert-space dimension $D$ without arguments is always distinct from relative entropy $D(x\|y)$.)
+
+\begin{theorem}[Stationary entropy cost]\label{thm:entropy}
+For every density matrix $\rho$ commuting with $F$,
+\begin{equation}\label{eq:entropy_bound}
+\log D - S(\rho) \ge D(\sigma\|\tau_d) + T\,D(\eta\|\sigma \otimes \tau_q),
+\end{equation}
+where $\Tr_1 \eta = \Tr_1(G\eta G^\dagger) = \sigma$. For an ordinary SWAP lead, \eqref{eq:entropy_bound} holds with $T=N$ (and Theorem~\ref{thm:prefix} upgrades \eqref{eq:entropy_bound} to $T=N$ for all dual-unitary leads). Consequently, for any $M > 0$ orthonormal eigenvectors of $F$, applying~\eqref{eq:entropy_bound} to their uniform mixture yields $\log(D/M)$ on the left-hand side; minimizing the right-hand side over two-body states $\eta$ with those marginal constraints and any specified linear inequality on $\sigma$ bounds the fraction $M/D$ by the exponential of minus that minimum.
+\end{theorem}
+
+\subsection{Self-contained relative-entropy ingredients}\label{sec:ent_facts}
+
+To keep the proofs self-contained, we record the exact operator arguments underlying relative-entropy contraction and Pinsker's inequality. For strictly positive density matrices $x,y$, the positive definite self-adjoint modular operator $\Delta(b) = y b x^{-1}$ on the Hilbert--Schmidt space has eigenvalues equal to the eigenvalue ratios of $y$ and $x$ in their outer-product eigenbasis, so $D(x\|y) = \langle \sqrt{x}, (-\log\Delta)\sqrt{x}\rangle \ge 0$ by $-\log u \ge 1-u$. Under a partial trace producing marginals $x_A, y_A$, define the linear map $V(b) = (b x_A^{-1/2} \otimes I)\sqrt{x}$. Taking traces gives $V^\dagger V = I$, $V\sqrt{x_A} = \sqrt{x}$, and $V^\dagger \Delta V = \Delta_A$. For any $K > 0$, completing the square maximizes $2\RePart\langle u,z\rangle - \langle z,Kz\rangle$ at $z = K^{-1}u$; restricting $u = Vb$ to $z \in \operatorname{ran}(V)$ gives $V^\dagger K^{-1} V \ge (V^\dagger K V)^{-1}$. Applying this to $K = \Delta + sI$, subtracting $(1+s)^{-1}I$, and integrating over $s \in (0,\infty)$ yields $V^\dagger(-\log\Delta)V \ge -\log\Delta_A$, proving contraction of $D(x\|y)$ under partial trace. Singular states follow by mixing both arguments with $\varepsilon \tau$ and letting $\varepsilon \downarrow 0$, using $u\log u \to 0$ termwise. Unitary conjugation preserves $D(x\|y)$ by diagonalization.
+
+Joint convexity follows by embedding pairs $(x_i, y_i)$ in diagonal blocks with weights $p_i$ and tracing out the label. Projecting both states onto two orthogonal diagonal blocks reduces $D(x\|y)$ (averaging conjugation by $I$ and the difference of the two projectors), and nonnegativity within blocks lower-bounds the result by the binary relative entropy of the block probabilities. Choosing the positive spectral subspace of $x-y$ (probability difference $\|x-y\|_1/2$) and integrating the second derivative $[p(1-p)]^{-1} \ge 4$ yields Pinsker's inequality
+\begin{equation}\label{eq:pinsker}
+D(x\|y) \ge \tfrac{1}{2}\|x - y\|_1^2.
+\end{equation}
+Partial trace contracts the Hermitian trace norm since $\|B\|_1 = \sup_{-I \le H \le I}\Tr(HB)$ and every test $H$ lifts to $H \otimes I$.
+
+\subsection{Proof of Theorem~\ref{thm:entropy}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}]
+Set $\alpha(A) = F^\dagger A F$, $J(B) = W^\dagger B W$ for operators $B$ on $S \cup \{1\}$, and $C_t = S \cup \{1,\ldots,\min(2t,N)\}$ for $0 \le t \le T$ (with $C_0 = S$). The conjugated impurity algebra $\alpha^t(S)$ is supported on $C_t$, because the first collision adds at most site $1$, the odd layer $O$ adds site $2$, and each subsequent period adds at most two sites. For every $1 \le t \le T$, the operator $\alpha^{t-1} J(B)$ is supported on $C_t$, and its normalized partial trace onto $C_{t-1}$ (with identities reinserted on $C_t \setminus C_{t-1}$) satisfies the operator identity
+\begin{equation}\label{eq:op_cancel}
+\calE_{C_{t-1}}\!\big[\alpha^{t-1} J(B)\big] = \alpha^{t-1}\!\big(\Tr_1(B)/q\big).
+\end{equation}
+Indeed, split $B = (\Tr_1 B/q)\otimes I_1 + B_\perp$, where $B_\perp$ is a sum of tensor products having a traceless factor on site $1$. In $J(B_\perp) = O^\dagger E^\dagger B_\perp E O$, the even layer $E$ leaves site $1$ untouched, and the odd layer $O$ propagates the traceless right-most factor to site $2$ via~\eqref{eq:du}. At the start of each subsequent Heisenberg step $\alpha$, the right-most traceless factor sits at an even site, untouched by $G$; the even layer $E$ advances it by one site and the odd layer $O$ by one more, while gates acting strictly to its left preserve the zero partial trace on the advancing endpoint. When $N = 2t-1$ is odd, the final odd bond is absent and the traceless factor remains at site $N$ (this also includes $N=1$ with no lead gate). Tracing out $C_t \setminus C_{t-1}$ therefore annihilates $\alpha^{t-1} J(B_\perp)$, proving~\eqref{eq:op_cancel}.
+
+Write $\rho_t = \rho_{C_t}$ and $r_t = q^{|C_t \setminus C_{t-1}|}$. Direct expansion gives
+\[
+D(\rho_t \| \rho_{t-1} \otimes \tau_{r_t}) = \log r_t + S(\rho_{t-1}) - S(\rho_t),
+\]
+with support inclusion holding because any null marginal projection has zero expectation and hence annihilates the joint positive operator. Restrict both states to the isomorphic copy of the $(S,1)$ algebra generated by $\alpha^{t-1} J$. Because off-diagonal matrix units isometrically identify the ranges of diagonal matrix units, transporting an orthonormal basis of the first range yields a unitary coordinate change identifying this restriction with a partial trace. By stationarity of $\rho$, the restricted state of $\rho_t$ is $\eta$; by~\eqref{eq:op_cancel} and stationarity, the restricted state of $\rho_{t-1}\otimes \tau_{r_t}$ is $\sigma \otimes \tau_q$. Data processing therefore yields $D(\rho_t\|\rho_{t-1}\otimes\tau_{r_t}) \ge D(\eta\|\sigma\otimes\tau_q)$ for every $1 \le t \le T$. Summing over $t=1,\ldots,T$ and adding $\log d - S(\sigma) = D(\sigma\|\tau_d)$ proves~\eqref{eq:entropy_bound}.
+
+For an ordinary SWAP lead, label bath sites by the order in which their contents arrive at site $1$ immediately after $W$; under $EO$, odd positions advance by two until turning at the end to even positions, which step down by two with $2 \to 1$, forming a single $N$-cycle. Taking $C_t$ to be $S$ together with the first $t$ arrivals gives~\eqref{eq:op_cancel} for all $1 \le t \le N$, yielding $T=N$. For $M$ orthonormal eigenvectors, the uniform mixture has entropy $\log M$, the marginal equalities $\Tr_1 \eta = \Tr_1(G\eta G^\dagger) = \sigma$ follow by stationarity, and $D(\eta\|\sigma\otimes\tau_q) = \log q + S(\sigma) - S(\eta)$ is continuous on the compact constraint set.
+\end{proof}
+
+\section{A local weak-ETH criterion and quantitative converse}\label{sec:criterion}
+
+\begin{theorem}[Exact weak-ETH criterion]\label{thm:criterion}
+Fix $d \ge 2$, $q \ge 2$, and $G$. The following are equivalent for any sequence of leads obeying~\eqref{eq:du} as $N \to \infty$:
+\begin{enumerate}
+\item The single-collision channel $\Phi$ has only scalar fixed matrices.
+\item In every orthonormal Floquet eigenbasis, for every fixed $\epsilon > 0$, the fraction of eigenvectors with $\|\rho_S - \tau_d\|_1 \ge \epsilon$ decays exponentially in $N$, uniformly over all bases and allowed leads.
+\item Along every sequence of orthonormal Floquet eigenbases, for every fixed $\epsilon > 0$, the fraction with $\|\rho_S - \tau_d\|_1 \ge \epsilon$ tends to zero.
+\end{enumerate}
+Define the trace-norm gap
+\begin{equation}\label{eq:gap_g}
+g = \min\big\{\|(I - \Phi)(X)\|_1 : X = X^\dagger,\; \Tr X = 0,\; \|X\|_1 = 1\big\}.
+\end{equation}
+Under Condition~1, $g > 0$. For any Hermitian $A$ on $S$ with $\|A\|_\infty \le 1$, the one-sided fraction of eigenvectors satisfying $\Tr[A(\rho_S - \tau_d)] \ge u > 0$ is at most
+\begin{equation}\label{eq:one_sided_exp}
+\exp\!\big[-(1 + T g^2) u^2 / 2\big],
+\end{equation}
+and the trace-norm exceptional fraction in Condition~2 is at most $5^{d^2}\exp[-(1 + T g^2)\epsilon^2/8]$.
+\end{theorem}
+
+\begin{proof}
+Because $\Phi$ preserves trace, adjoints, and identity, decomposing a fixed matrix into trace, Hermitian, and anti-Hermitian parts shows that Condition~1 is equivalent to $g > 0$ on the compact unit sphere of traceless Hermitian matrices. For the uniform mixture $\rho$ of any orthonormal family with $\Tr[A(\rho_S - \tau_d)] \ge u$, we have $\|\sigma - \tau_d\|_1 \ge u$. Since $\Tr_1(G\eta G^\dagger) = \sigma$ and $\Tr_1(G(\sigma\otimes\tau_q)G^\dagger) = \Phi(\sigma)$, contraction of trace norm under unitary conjugation and partial trace gives
+\[
+\|\eta - \sigma\otimes\tau_q\|_1 \ge \|\sigma - \Phi(\sigma)\|_1 \ge g\,\|\sigma - \tau_d\|_1 \ge g u.
+\]
+Applying Pinsker's inequality~\eqref{eq:pinsker} twice inside Theorem~\ref{thm:entropy} yields $\log(D/M) \ge (1 + T g^2)u^2/2$, proving~\eqref{eq:one_sided_exp}. Next, let $\mathcal{N}$ be a maximal $1/2$-separated subset of the real $d^2$-dimensional Hermitian operator-norm unit ball $\{H = H^\dagger : \|H\|_\infty \le 1\}$. Disjoint open balls of radius $1/4$ around points of $\mathcal{N}$ lie inside the ball of radius $5/4$, so volume scaling gives $|\mathcal{N}| \le 5^{d^2}$. For any traceless Hermitian $\Delta = \rho_S - \tau_d$, choosing $H \in \mathcal{N}$ within operator norm $1/2$ of $\operatorname{sgn}(\Delta)$ gives $\Tr(H\Delta) \ge \|\Delta\|_1 - \frac{1}{2}\|\Delta\|_1 = \frac{1}{2}\|\Delta\|_1$. A union bound using~\eqref{eq:one_sided_exp} at $u = \epsilon/2$ gives the trace-norm bound, establishing $1 \Rightarrow 2 \Rightarrow 3$.
+
+Conversely, if Condition~1 fails, choose a nonzero traceless Hermitian $X$ with $\Phi(X) = X$. The map $Y \mapsto (\Tr_1 Y/q)\otimes I_1$ is the Hilbert--Schmidt orthogonal projection onto $S$-supported operators. Since it projects $G(X\otimes I_1)G^\dagger$ onto $X\otimes I_1$ and both operators have equal Hilbert--Schmidt norm, $G(X\otimes I_1)G^\dagger = X\otimes I_1$. Thus $X$ commutes with $G$ and hence with $F$. Diagonalizing $F$ within each eigenspace of $X$, choose an eigenvalue $\lambda$ of $X$ of maximum modulus $|\lambda| = \|X\|_\infty$: its eigenspace in the full chain has dimension at least $q^N = D/d$, and every normalized state in that eigenspace satisfies $\Tr[(X/\|X\|_\infty)(\rho_S - \tau_d)] = \lambda/|\lambda| = \pm 1$, hence $\|\rho_S - \tau_d\|_1 \ge 1$. This contradicts Condition~3.
+\end{proof}
+
+\section{Exchange defect and measurable finite-time bounds}\label{sec:exchange}
+
+Specialize now to qubits ($d = q = 2$, site $0$ denoting $S$) and let $G = G_\theta$ be the number-preserving exchange gate fixing $|00\rangle, |11\rangle$ and acting as
+\[
+\begin{pmatrix} c & -i s \\ -i s & c \end{pmatrix}
+\qquad (c = \cos\theta,\; s = \sin\theta,\; 0 \le \theta \le \pi/2)
+\]
+on the singly occupied basis $(|10\rangle, |01\rangle)$. This family interpolates continuously from a decoupled spin ($\theta=0$) to a dual-unitary gate ($\theta=\pi/2$). Set $Z = |0\rangle\langle 0| - |1\rangle\langle 1|$,
+\begin{equation}\label{eq:a_kappa_I}
+a = c^2,\qquad \kappa = \frac{1-a}{1+a},\qquad
+I(m) = \tfrac{1}{2}\big[(1+m)\log(1+m) + (1-m)\log(1-m)\big],
+\end{equation}
+with continuous endpoint values $I(0)=0$ and $I(\pm 1)=\log 2$. In any Floquet eigenbasis $\{|j\rangle\}_{j=1}^D$, write $z_j = \langle j|Z_0|j\rangle$ and define the full-spectrum variance $V = D^{-1}\sum_{j=1}^D z_j^2$ and infinite-temperature autocorrelation $C(t) = D^{-1}\Tr(F^{-t} Z_0 F^t Z_0)$.
+
+\begin{theorem}[Exchange defect tails, variance, and correlations]\label{thm:exchange}
+For every lead obeying~\eqref{eq:du} and $T$ as in Theorem~\ref{thm:entropy}, in every Floquet eigenbasis,
+\begin{equation}\label{eq:exch_bounds}
+\Prob(\pm z_j \ge m) \le e^{-(1 + T\kappa) I(m)} \quad (0 < m \le 1),\qquad
+V \le (1 + T\kappa)^{-1},
+\end{equation}
+where $\Prob$ is uniform counting measure on $\{1,\ldots,D\}$, and $C(t) = a^t$ for all $0 \le t \le T$. Moreover, $\Phi$ contracts the Pauli operators $X, Y, Z$ by $c, c, c^2$, respectively, so Theorem~\ref{thm:criterion} holds for the entire boundary spin whenever $\theta > 0$.
+\end{theorem}
+
+\begin{proof}
+Averaging over the tracial bath qubit maps $|1\rangle\langle 1|$ to $c^2|1\rangle\langle 1| + \tfrac{1}{2}s^2 I_2$ and multiplies $|0\rangle\langle 1|$ by $c$ (transferred terms are off-diagonal on site $1$ and vanish under $\Tr_1$), proving the channel multipliers $(c,c,c^2)$.
+
+For the tail count, let $\rho$ be a stationary mixture with $\Tr(Z_0 \sigma) = m'$. Averaging $\eta$ with $(Z\otimes Z)\eta(Z\otimes Z)$ commutes with $G_\theta$, preserves both marginal constraints with the dephased $\sigma$ (which satisfies $D(\sigma\|\tau_2) = I(m')$), and cannot increase $D(\eta\|\sigma\otimes\tau_2)$ by joint convexity. Consider the Hermitian observable $H_{\rm coll} = \tfrac{1}{2}(Z_0 + G_\theta^\dagger Z_0 G_\theta)$. Its expectation in the averaged $\eta$ is $m'$, and its eigenvalues are $1, -1, c, -c$: it equals $\pm 1$ on $|00\rangle, |11\rangle$, while its singly occupied block is traceless and squares to $c^2 I_2$. Nonnegativity of $D(\eta \| e^{h H_{\rm coll}}/\Tr e^{h H_{\rm coll}})$ for real $h$ gives
+\[
+D(\eta\|\tau_4) \ge h m' - \log\cosh(b h) - \log\cosh(f h),\qquad
+b = \frac{1+c}{2},\quad f = \frac{1-c}{2}.
+\]
+Setting $v = b^2 + f^2 = (1+a)/2$, concavity of $\tanh$ on $[0,\infty)$ with $b+f=1$ yields $b\tanh(bh) + f\tanh(fh) \le \tanh(vh)$ for $h \ge 0$. Integrating from $0$ and using evenness bounds the two log-cosh terms by $v^{-1}\log\cosh(vh)$. Optimizing at $vh = \operatorname{arctanh}(m')$ (or taking $m' \to \pm 1$) yields $D(\eta\|\tau_4) \ge I(m')/v$. Subtracting $D(\sigma\|\tau_2) = I(m')$ gives $D(\eta\|\sigma\otimes\tau_2) \ge (v^{-1}-1)I(m') = \kappa I(m')$. Applying Theorem~\ref{thm:entropy} and monotonicity of $I(|m'|)$ proves the exponential tail bound in~\eqref{eq:exch_bounds}.
+
+For the autocorrelation and variance, taking $B = G_\theta^\dagger(A\otimes I_2)G_\theta$ in~\eqref{eq:op_cancel} gives $\calE_{C_{t-1}}[\alpha^t(A)] = \alpha^{t-1}(\Phi^*(A))$ for $1 \le t \le T$. Iterating at $A = Z_0$ proves $C(t) = a^t$ for $0 \le t \le T$. In the normalized Hilbert--Schmidt inner product $\langle X,Y\rangle = D^{-1}\Tr(X^\dagger Y)$, the operators $\alpha^t(Z_0)$ ($0 \le t \le T$) share the same eigenbasis diagonals as $Z_0$ and have Gram matrix $K_{ij} = a^{|i-j|}$. With $u_0 = u_T = (1+a)^{-1}$ and $u_j = \kappa$ for $0 < j < T$, summing the two geometric series in each row gives $K u = \mathbf{1}$ (also directly at $a=1$) with $\sum_{j=0}^T u_j = 1 + T\kappa$. Taking the linear combination $M_{\rm avg} = (\sum u_j)^{-1}\sum_{j=0}^T u_j \alpha^j(Z_0)$, dropping off-diagonal entries can only reduce its squared Hilbert--Schmidt norm, yielding $V \le \|M_{\rm avg}\|_2^2 = (1+T\kappa)^{-1}$.
+\end{proof}
+
+\begin{remark}[Finite-time witness without dual unitarity]\label{rem:witness}
+For \emph{any} closed unitary $F$ and any real weights $w_0,\ldots,w_t$ summing to $1$, the same Gram-matrix argument yields
+\begin{equation}\label{eq:witness}
+V \le \sum_{i=0}^t w_i^2 + 2\sum_{k=1}^t C(k)\sum_{i=0}^{t-k} w_i w_{i+k},
+\end{equation}
+since $Z_0^2 = I$ and $C(-k) = C(k) \in \R$. Thus experimentally validated unitary traces $C(k)$ certify an upper bound on the diagonal eigenstate variance without assuming dual unitarity (although~\eqref{eq:witness} alone does not certify exponential tail decay).
+\end{remark}
+
+\section{Sharp weak-coupling crossover on a fermionic lead}\label{sec:fermionic}
+
+Replace every lead gate $W_{j,j+1}$ by fermionic SWAP (fSWAP), which exchanges $|10\rangle \leftrightarrow |01\rangle$, fixes $|00\rangle$, and multiplies $|11\rangle$ by $-1$. Each fSWAP satisfies~\eqref{eq:du}. Set $L = N+1$ and $0 \le c < 1$.
+
+\begin{theorem}[Weak-coupling crossover and large-deviation rate]\label{thm:crossover}
+Let $h_N = N(1-c)$ for the exchange impurity coupled to an $N$-site fermionic SWAP lead.
+\begin{enumerate}
+\item In the one-body occupation eigenbasis, the counting law of $z_j$ is the law of $\sum_{\phi} w(\phi)\xi_\phi$, where $\xi_\phi \in \{-1,+1\}$ are independent fair signs and the $N+1$ positive weights summing to $1$ are given by
+\begin{equation}\label{eq:ferm_weights}
+w(\phi) = \frac{1-c^2}{1-c^2 + N|e^{i\phi} - c|^2},\qquad
+e^{iN\phi} = \frac{c e^{i\phi} - 1}{e^{i\phi} - c}.
+\end{equation}
+The variance $V_{\max} = \sum_\phi w(\phi)^2$ is maximal over all Floquet eigenbases, and the full-length bounds~\eqref{eq:exch_bounds} hold with $T=N$ in every eigenbasis.
+\item If $h_N \to h \in (0,\infty)$, the occupation law of $z_j$ converges in mean absolute difference to
+\begin{equation}\label{eq:crossover_law}
+\sum_{k=0}^\infty \frac{2h}{2h + h^2 + y_k^2}\,(\xi_k^+ + \xi_k^-),\qquad
+y_k + 2\arctan(y_k/h) = (2k+1)\pi,\quad y_k > 0,
+\end{equation}
+with independent fair signs $\xi_k^\pm$. If $h_N \to 0$ with $c < 1$ at every $N$, the law converges to $(\xi_0^+ + \xi_0^-)/2$, with limiting variance $1/2$.
+\item Uniform weak ETH for $Z_0$ over all eigenbases holds if and only if $h_N \to \infty$. In the double limit $h_N \to \infty$ and $c \to 1$, we have $h_N V_{\max} \to 1$, and for every $0 < m < 1$ the occupation basis obeys the exact large-deviation principle
+\begin{equation}\label{eq:ld_rate}
+\lim \frac{1}{h_N}\log\Prob(z_j \ge m) = -J(m),\qquad
+J(m) = \sup_{r\in\R}\left\{r m - \frac{1}{2\pi}\int_{\R}\log\cosh\!\left(\frac{2r}{1+x^2}\right)dx\right\}.
+\end{equation}
+In particular, $J(m) = m^2/2 + o(m^2)$ as $m \downarrow 0$, asymptotically matching the small-$m$ exponent and variance coefficient of~\eqref{eq:exch_bounds} at $T=N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Diagonalization and maximality.} Identify computational bitstrings with increasing exterior products of occupied one-particle basis vectors $e_0,\ldots,e_N$. Lifting any one-body unitary $U$ functorially to $\bigwedge^\bullet \C^L$ preserves inner products (determinants of Gram minors) and matrix multiplication. An adjacent two-mode unitary acts as $1$ on the vacuum, as itself on single occupancy, and as its determinant on double occupancy, with no spectator sign because the modes are adjacent. Hence $F$ is the exact exterior lift of the $(N+1)\times(N+1)$ one-body unitary $U$, whose bath layer $EO$ is the length-$N$ cycle of Theorem~\ref{thm:entropy}.
+
+For an eigenvalue $\lambda = e^{i\phi}$, let $u$ be the impurity amplitude, $b$ the bath amplitude arriving at site $1$ after $EO$, and $o$ the amplitude leaving site $1$ after $G_\theta$. Then $(\lambda - c)u = -i s b$, $o = cb - i s u$, and $\lambda^N b = o$. Since $|\lambda|=1>c$, $b \neq 0$; eliminating $u$ and $o$ yields the quantization equation in~\eqref{eq:ferm_weights}, which has $N+1$ distinct roots on the unit circle exhausting the one-body spectrum. Since all $N$ bath entries have modulus $|b|$, normalization $|u|^2 + N|b|^2 = 1$ gives $|u|^2 = w(\phi)$, and completeness gives $\sum_\phi w(\phi) = 1$.
+
+In any wedge of occupied one-body eigenmodes, the impurity occupancy is the squared norm of interior contraction with $e_0$, which deletes each occupied mode with amplitude $u_\phi$ and alternating sign into orthogonal wedges; thus the diagonal expectation of $Z_0 = 1 - 2n_0$ is $\sum_\phi w(\phi)\xi_\phi$ where $\xi_\phi \in \{-1,+1\}$ records whether mode $\phi$ is empty or occupied. Moreover, interior contraction shows that $Z_0$ connects only wedges differing by a single mode replacement, which necessarily alters the product of one-body eigenvalues because the one-body spectrum is simple. Hence the compression of $Z_0$ to every degenerate many-body eigenspace is already diagonal in the occupation basis. In any rotated eigenbasis, the diagonal vector is a doubly stochastic convex average of the occupation diagonals, proving maximality of $V_{\max}$ and of every convex moment.
+
+\textbf{Full-length bound ($T=N$).} For $0 \le t \le N$, no one-body amplitude emitted into the bath returns to site $0$, so $\langle e_0 | U^t | e_0\rangle = c^t$. By the contraction formula in any mode basis starting with a unit mode $v$, the normalized trace of $(1-2n_v)(1-2n_b)$ equals $|\langle v, b\rangle|^2$; setting $v = U^t e_0$ and $b = e_0$ yields $C(t) = c^{2t}$ for $0 \le t \le N$, so the Gram proof of Theorem~\ref{thm:exchange} gives $V_{\max} \le (1+N\kappa)^{-1}$. For the tail bound, let $v_* = \sum_\phi w(\phi)^2 = V_{\max}$. For $r \ge 0$, concavity of $\tanh$ gives $\frac{d}{dr}\sum_\phi \log\cosh(r w(\phi)) = \sum_\phi w(\phi)\tanh(r w(\phi)) \le \tanh(r v_*)$. Integrating from $0$ yields $\E[e^{r z_j}] \le \exp[v_*^{-1}\log\cosh(r v_*)]$ in the occupation basis, and hence in every eigenbasis by convexity of $\exp$. Applying Markov's inequality and optimizing over $r \ge 0$ gives $\Prob(\pm z_j \ge m) \le e^{-I(m)/v_*} \le e^{-(1+N\kappa)I(m)}$.
+
+\textbf{Phase mesh and crossover limit.} Factoring $e^{i\phi/2}$ in~\eqref{eq:ferm_weights} transforms the quantization condition on $(-\pi,\pi)$ into the strictly increasing equation
+\begin{equation}\label{eq:quant_tan}
+N\phi + 2\arctan\!\left(\frac{1+c}{1-c}\tan(\phi/2)\right) = (2k+1)\pi,
+\end{equation}
+with $\phi = \pi$ included once when $N$ is even and negative roots mirroring positive roots. Ordering the nonnegative roots from $k=0$ gives $2k\pi \le N\phi_k \le (2k+1)\pi$. Multiplying numerator and denominator of $w(\phi)$ by $N$ gives
+\[
+w(\phi) = \frac{h_N(1+c)}{h_N(1+c) + h_N^2 + 4c N^2 \sin^2(\phi/2)}.
+\]
+When $h_N \to h > 0$, compactness of $N\phi_k$ and strict monotonicity of~\eqref{eq:quant_tan} force $N\phi_k \to y_k$ and $w(\phi_k) \to 2h/(2h+h^2+y_k^2)$. For $c \ge 1/2$, concavity of $\sin$ gives $4cN^2\sin^2(\phi/2) \ge 2(N\phi)^2/\pi^2$, so for $k \ge 1$ we have $w(\phi_k) \le h_N/(4k^2)$. Coupling finite and limiting sums on the same fair signs therefore yields $L^1$ convergence to~\eqref{eq:crossover_law} by uniform tail truncation. When $h_N \to 0$ with $c < 1$, all modes $k \ge 1$ have vanishing total weight and the conjugate pair $k=0$ splits the mass equally into $(\xi_0^+ + \xi_0^-)/2$. Because every limiting law at finite $h \ge 0$ has strictly positive variance and $\E[z^2] \le m^2 + \Prob(|z|>m)$, uniform weak ETH fails whenever $h_N$ fails to diverge; sufficiency of $h_N \to \infty$ follows from $N\kappa = h_N(1+c)/(1+c^2) \ge h_N$ in~\eqref{eq:exch_bounds}.
+
+\textbf{Large-deviation principle.} Let $h_N \to \infty$ and $\delta = 1-c \to 0$. Put $x = \phi/\delta$ and $p(x) = 2/(1+x^2)$. On every compact $x$-interval, $h_N w(\phi) \to p(x)$ uniformly along the mesh, while globally $h_N w(\phi) \le 2/(1 + 2x^2/\pi^2)$ for large $N$. Since adjacent positive roots satisfy $N\phi_k \in [2k\pi, (2k+1)\pi]$, the rescaled mesh points differ from $2\pi k/h_N$ by at most $\pi/h_N$. Hence for every continuous $f$ on $[0,2]$ with $|f(u)| \le C u$,
+\[
+\frac{1}{h_N}\sum_\phi f(h_N w(\phi)) \longrightarrow \frac{1}{2\pi}\int_{\R} f(p(x))\,dx,
+\]
+by uniform Riemann-sum convergence on $|x| \le R$ and the tail bound
+\[
+\frac{1}{h_N}\sum_{k \ge (Rh_N-\pi)/(2\pi)} \frac{h_N^2}{k^2} = O(1/R).
+\]
+Taking $f(u)=u^2$ gives $h_N V_{\max} \to (2\pi)^{-1}\int_{\R} p(x)^2\,dx = 1$. Writing $K_N(r) = h_N^{-1}\log\E[e^{r h_N z}]$, applying the same convergence formula to $\log\cosh(ru)$, $u\tanh(ru)$, and $u^2/\cosh^2(ru)$ shows that $K_N, K_N', K_N''$ converge to $K, K', K''$, where $K(r) = (2\pi)^{-1}\int_{\R}\log\cosh(r p(x))\,dx$. Since $K'(0)=0$, $K''>0$, $K''(0)=1$, and $K'(r) \uparrow 1$ as $r \to \infty$ (from $(2\pi)^{-1}\int_{\R} p(x)\,dx = 1$), each $m \in (0,1)$ has a unique $r_m > 0$ with $K'(r_m) = m$, and Markov's inequality yields $\limsup h_N^{-1}\log\Prob(z_j \ge m) \le -J(m)$. For the lower bound, pick $m < b < 1$ and $0 < \varepsilon < b-m$, and tilt the occupation measure by $\exp[h_N(r_b z - K_N(r_b))]$. Under this tilted law, the mean is $K_N'(r_b) \to b$ and the variance is $K_N''(r_b)/h_N \to 0$, so Chebyshev's inequality gives $\Prob_{\rm tilt}(|z-b| \le \varepsilon) \to 1$. Untilting on the event $\{|z-b| \le \varepsilon\} \subseteq \{z \ge m\}$ yields $\liminf h_N^{-1}\log\Prob(z_j \ge m) \ge K(r_b) - r_b(b+\varepsilon)$; sending $\varepsilon \downarrow 0$ and $b \downarrow m$ proves~\eqref{eq:ld_rate}. Finally, $K(r) = r^2/2 + o(r^2)$ gives $J(m) = m^2/2 + o(m^2)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_fermionic_crossover.pdf}
+\caption{Fermionic crossover and exponential tails (Theorems~\ref{thm:exchange} and~\ref{thm:crossover}). (a)~Exact occupation variances $V_{\max}$ versus $h_N = N(1-c)$ at $L=8,12,18$ compared with the limiting crossover series~\eqref{eq:crossover_law} (8192-root sum) and the $T=N$ ceiling $(1+h)^{-1}$. (b)~Exact $2^{18}$-state one-sided occupation tails $\Prob(z_j \ge m)$ at $L=18$ versus the same-color dashed Theorem~\ref{thm:exchange}/\ref{thm:crossover} exponential bounds; the inset compares the double-limit rate $J(m)$ of~\eqref{eq:ld_rate} with $I(m)$.}
+\label{fig:crossover}
+\end{figure}
+
+\subsection{A phase-sensitive experimental switch}\label{sec:switch}
+
+\begin{proposition}[Switch between two resonant limits]\label{prop:switch}
+In the fermionic model of Theorem~\ref{thm:crossover}, append the single-site phase gate $\diag(1, e^{i\beta})$ on site $1$ immediately after $G_\theta$ in every period. For $\beta \in \{0,\pi\}$, the autocorrelation satisfies $C_\beta(t) = c^{2t}$ identically for $0 \le t \le N = L-1$, yet at first return $t = L$,
+\begin{equation}\label{eq:switch_contrast}
+C_\beta(L) = \big|c^L - e^{i\beta}(1-c^2)\big|^2,\qquad
+\Delta_L = C_\pi(L) - C_0(L) = 4 c^L (1-c^2),
+\end{equation}
+maximized at $c = \sqrt{L/(L+2)}$ where $\Delta_L \sim 8/(\mathrm{e}L) \approx 2.94/L$ (with Euler's number $\mathrm{e}$). At $\beta = \pi$ and $h_N \to h > 0$, the limiting occupation law changes from~\eqref{eq:crossover_law} to
+\begin{equation}\label{eq:crossover_pi}
+\frac{2}{2+h}\xi_0 + \sum_{k=1}^\infty \frac{2h}{2h + h^2 + \tilde{y}_k^2}\,(\xi_k^+ + \xi_k^-),\qquad
+\tilde{y}_k + 2\arctan(\tilde{y}_k/h) = 2k\pi,\quad \tilde{y}_k > 0,
+\end{equation}
+so as $h_N \to 0^+$ with $c < 1$, the variance tends to $1$ at $\beta=\pi$ versus $1/2$ at $\beta=0$, even though the single-collision impurity channel $\Phi$ is identical for both circuits.
+\end{proposition}
+
+\begin{proof}
+Inserting $\diag(1,e^{i\beta})$ on site $1$ multiplies each one-body amplitude leaving the collision into the bath by $e^{i\beta}$. For $t \le N$, the only one-body return amplitude at site $0$ comes from staying at site $0$ ($c^t$). At $t = L$, the single returning bath path contributes $(-is)^2 e^{i\beta} = -(1-c^2)e^{i\beta}$, giving~\eqref{eq:switch_contrast} via $C_\beta(t) = |\langle e_0|U^t|e_0\rangle|^2$. Differentiating $4 a^{L/2}(1-a)$ on $[0,1]$ locates the maximum at $a = c^2 = L/(L+2)$. In~\eqref{eq:ferm_weights}, multiplying the right-hand side by $e^{i\beta}$ leaves the weight formula unchanged; at $\beta=\pi$, \eqref{eq:quant_tan} has right-hand side $2k\pi$, yielding a zero root $\phi=0$ with weight $(1+c)/(1+c+h_N) \to 2/(2+h)$ and positive roots with $N\phi_k \in [(2k-1)\pi, 2k\pi]$ obeying the tail bound $h_N/(2k-1)^2$ for $c\ge 1/2$. The same bounded-subsequence and truncation argument proves~\eqref{eq:crossover_pi} and the zero-coupling limit $1$. Because the phase gate acts purely on the traced bath qubit, $\Phi$ is unchanged.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_phase_switch_protocol.pdf}
+\caption{Phase-sensitive switch between resonant limits (Proposition~\ref{prop:switch}). (a)~Return trace $C_\beta(t)$ at $L=12$, $c=\sqrt{12/14}$ for $\beta=0$ and $\beta=\pi$: ideal curves (dashed) and superconducting readout forecasts (markers with $2\sigma$ shot bars at $p=3.83\times 10^{-3}$, $r=0.015$, $16{,}000$ shots) coincide through $t=11$ and split cleanly at $t=12$. (b)~Exact $12$-site occupation variances $V_{\max}$ versus $h_N$, illustrating the distinct $h_N \to 0^+$ limits $1$ ($\beta=\pi$) and $1/2$ ($\beta=0$).}
+\label{fig:switch}
+\end{figure}
+
+\section{Bulk weak ETH on spatially inhomogeneous dual-unitary rings}\label{sec:ring}
+
+Consider now an alternating two-layer nearest-neighbor Floquet circuit on a ring of even length $L$ with local dimension $q \ge 2$. Let $S$ consist of $b$ consecutive first-layer pairs, hence $\ell = 2b < L$ sites. Allow arbitrary unitary gates inside $S$ and on its two boundary bonds in the second layer; assume all gates strictly in the complement obey~\eqref{eq:du} and its reflected (right-to-left) counterpart. Let $G$ denote the product of the first-layer gates inside $S$ followed by all second-layer gates touching $S$ (acting on $S$ and its two exterior neighbors), and define $\Phi(x) = \Tr_{\rm ext}[G(x\otimes\tau_{q^2})G^\dagger]$. Put $T_2 = \lfloor (L-2b)/4 \rfloor$ and $n = \lfloor T_2/b \rfloor$.
+
+\begin{theorem}[Bulk blocks and logarithmic intervals on a ring]\label{thm:ring}
+For every stationary state $\rho$ on the ring with marginal $\sigma = \rho_S$ and every positive integer $p$,
+\begin{equation}\label{eq:ring_ent}
+\log(q^L) - S(\rho) \ge D(\sigma\|\tau_{q^{2b}}) + \lfloor T_2/p \rfloor\,D(\sigma\|\Phi^p(\sigma)).
+\end{equation}
+If all gates are dual-unitary, then $\Phi^b(x) = \tau_{q^{2b}}\Tr x$, and in every Floquet eigenbasis,
+\begin{equation}\label{eq:ring_tail}
+\Prob\!\big(\|\rho_S - \tau_{q^{2b}}\|_1 \ge \epsilon\big)
+\le 5^{q^{4b}}\exp\!\big[-(1+n)\epsilon^2/8\big],
+\end{equation}
+while for any single Hermitian contraction on $S$, the one-sided centered tail at $u>0$ is at most $\exp[-(1+n)u^2/2]$. On a fully dual-unitary ring—with no spatial periodicity required—uniformly in the eigenbasis, a fraction tending to $1$ is locally tracial to any fixed tolerance $\epsilon > 0$ simultaneously on all intervals of length at most $(\tfrac{1}{2}-\gamma)\log_q L$ for every $0 < \gamma < \tfrac{1}{2}$. Finally, if $G$ is perturbed from an all-dual-unitary reference block $G_*$ with $\|G - G_*\|_\infty \le e$, then~\eqref{eq:ring_tail} and the single-test bound remain valid with $1+n$ replaced by $1 + n\max(0, 1-2be)^2$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Proof of~\eqref{eq:ring_ent}.} The exterior gates form $W$ since they commute with the internal first layer. Number exterior sites by distance from each end of $S$, and let $C_t$ comprise $S$ together with the first $2t$ exterior sites on each side. For $t \le T_2$, the two advancing light-cone fronts remain disjoint, and even at $4t = L-2b$ the last layer consists of disjoint pairs terminating at distance $2t$ from each side. Expanding any operator $B$ on $S$ and its two exterior neighbors into product strings, every component with at least one traceless exterior factor advances to distance $2t$ under the proof of~\eqref{eq:op_cancel} (using the reflected dual-unitarity condition on the left front, which preserves reshuffled unitarity by swapping row and column pairs). Thus $\calE_{C_{t-1}}[\alpha^t(A)] = \alpha^{t-1}(\Phi^*(A))$ for every observable $A$ on $S$, and nesting $p$ times yields $\calE_{C_{t-p}}[\alpha^t(A)] = \alpha^{t-p}((\Phi^*)^p(A))$. Restricting $\rho_{C_t}$ and $\rho_{C_{t-p}}\otimes\tau_{q^{4p}}$ to $\alpha^t(S)$ yields marginals $\sigma$ and $\Phi^p(\sigma)$, so contraction gives $D(\rho_{C_t}\|\rho_{C_{t-p}}\otimes\tau_{q^{4p}}) \ge D(\sigma\|\Phi^p(\sigma))$. Summing over $t = p, 2p, \ldots, \lfloor T_2/p\rfloor p$ and adding the nonnegative remaining entropy increments proves~\eqref{eq:ring_ent}.
+
+\textbf{Exact finite-time reset.} When all gates in $G$ are dual-unitary, the exterior-boundary gates in the second layer replace both boundary spins by fresh maximally mixed identities (cf.\ Kos, Prosen, and Bertini~\cite[Eq.~(45)]{KPB21}); here we verify the exact reset $\Phi^b(x) = \tau_{q^{2b}}\Tr x$ directly for our cut. Expand a traceless operator on $S$ (sites $1,\ldots,2b$) in tensor strings of identity and traceless local operators, re-expanding after each of the $2b$ half-layers (each application of $\Phi$ executes one internal first layer and one staggered second layer whose two outer bonds absorb outward endpoints). Trace preservation prevents creation of the all-identity string. Call the left or right endpoint of a string \emph{outward} if its next bond points away from the support (including the absorbing boundary). By~\eqref{eq:du} in the state direction, an outward endpoint is forced to advance by one site (or is annihilated at the boundary) and stays outward at every subsequent layer. If neither endpoint is outward, the string remains inside its previous interval; to have neither endpoint outward at the next layer, both endpoints must retreat by at least one site because a stationary endpoint changes bond parity. In particular, a singleton always has an outward endpoint.
+
+Suppose a nonzero string undergoes $k \ge 0$ initial half-layers without an outward endpoint and acquires its first outward endpoint at half-layer $k+1$. For $k \ge 1$, at the start of half-layer $k$ the left endpoint is at least $k$ and the right endpoint is at most $2b-k+1$. If the right endpoint becomes newly outward at half-layer $k+1$, the previous support had at least two sites, so its new position is at least $k$; parity of right-moving bonds (odd on odd layers, even on even layers) improves this to at least $k+1$, and symmetrically a newly outward left endpoint is at most $2b-k$ (both bounds also hold trivially for $k=0$). Thus at most $2b-k$ half-layers remain to and including absorption, and strict inward retreats rule out $2b$ consecutive layers without an outward endpoint. Every traceless term vanishes after $2b$ half-layers, proving $\Phi^b(x) = \tau_{q^{2b}}\Tr x$.
+
+\textbf{Stability and simultaneous intervals.} Set $p=b$ in~\eqref{eq:ring_ent}. For perturbed $G$ with $\|G - G_*\|_\infty \le e$, decomposing $X\otimes\tau_{q^2}$ into rank-one eigenprojections and contracting under partial trace gives $\|(\Phi - \Phi_*)(X)\|_1 \le 2e\|X\|_1$ for Hermitian $X$. Since both channels contract Hermitian trace norm, telescoping yields $\|\Phi^b(X) - \Phi_*^b(X)\|_1 \le 2be\|X\|_1$. On $X = \sigma - \tau_{q^{2b}}$ we have $\Phi_*^b(X)=0$, so $\|\sigma - \Phi^b(\sigma)\|_1 \ge \max(0, 1-2be)\|\sigma - \tau_{q^{2b}}\|_1$. Applying Pinsker's inequality~\eqref{eq:pinsker} and the $5^{q^{4b}}$-cover argument of Theorem~\ref{thm:criterion} yields~\eqref{eq:ring_tail} and its perturbed counterpart. Finally, any interval of length $r$ sits inside an aligned block of length $2b \le r+2$ (with trace norm contracting under restriction). For $r \le (\tfrac{1}{2}-\gamma)\log_q L$, there are at most $L^2$ intervals on the ring, each having log-covering prefactor $\log(5^{q^{4b}}) = O(q^{2r+4}) = O(L^{1-2\gamma})$ whereas the exponential decay rate satisfies $1+n = \Omega(L/\log L)$; the union bound over all $L^2$ intervals is therefore bounded by $L^2 \exp(C L^{1-2\gamma} - c_{\epsilon} L / \log L) \to 0$, proving simultaneous weak ETH across the entire ring.
+\end{proof}
+
+\section{Imperfect open leads: prefix entropy invariance and full length}\label{sec:prefix}
+
+Return now to the open chain of Section~\ref{sec:geometry} with arbitrary two-site unitaries $W_{j,j+1}$ ($1 \le j < N$) on the lead, dropping the exact dual-unitarity assumption~\eqref{eq:du}. For each lead bond $j$, define the single-spin same-site channel and its Hilbert--Schmidt norm on traceless matrices:
+\begin{equation}\label{eq:Pj_deltaj}
+P_j(X) = \Tr_{j+1}\!\big[W_{j,j+1}(X \otimes \tau_q) W_{j,j+1}^\dagger\big],\qquad
+\delta_j = \big\|P_j|_{\Tr = 0}\big\|_{2\to 2} \in [0,1].
+\end{equation}
+Condition~\eqref{eq:du} implies $\delta_j = 0$ by trace adjunction; if $W_{j,j+1}$ lies within operator norm $e$ of a dual-unitary gate, then $\delta_j \le 2e$. For $q \ge 2$ and $C > 1$, define
+\begin{equation}\label{eq:kC_fq_R_HN}
+\begin{aligned}
+k(C) &= \frac{C\log C - C + 1}{(C-1)^2}, &\qquad
+f_q(x) &= \max\!\big\{0,\, 1 - x/k(q^2)\big\},\\
+R(x) &= \frac{1-x}{1+x}, &\qquad
+H_N(f) &= \sum_{i=1}^N \prod_{j=1}^{i-1} f(\delta_j),
+\end{aligned}
+\end{equation}
+with empty products equal to $1$. For qubits ($q=2$), $k(4) = (4\log 4 - 3)/9 = 0.28279749\ldots$ (certified to $50$ decimal digits in Section~\ref{sec:numerics}).
+
+\begin{theorem}[Stationary prefix bound for imperfect leads]\label{thm:prefix}
+For every $F$-invariant density matrix $\rho$ on the open chain with arbitrary lead gates $W_{j,j+1}$,
+\begin{equation}\label{eq:prefix_ent}
+\log D - S(\rho) \ge D(\sigma\|\tau_d) + H_N(f_q)\,D(\eta\|\sigma\otimes\tau_q).
+\end{equation}
+Consequently, Theorem~\ref{thm:entropy}, the exponential tail~\eqref{eq:one_sided_exp} and trace-norm bound of Theorem~\ref{thm:criterion}, and the exchange tail bound in~\eqref{eq:exch_bounds} all hold with $T = H_N(f_q)$. In particular, for exact dual-unitary leads ($\delta_j = 0$ for all $j$), all of those bounds hold with full length $T = N$, and the exchange autocorrelation and variance bounds $C(t) = a^t$ ($0 \le t \le N$) and $V \le (1+N\kappa)^{-1}$ also hold through full length $N$. Under a uniform bond cap $\delta_j \le e < k(q^2)$, putting $u = e/k(q^2)$ yields $H_N(f_q) \ge (1 - e^{-1})\min(N, 1/u)$.
+\end{theorem}
+
+\begin{proof}
+Let $B_i = S \cup \{1,\ldots,i\}$ for $0 \le i \le N$ ($B_0 = S$). Execute the gates of one period $F = G E O$ sequentially in any valid order. Across every spatial cut between $B_i$ and its complement, \emph{exactly one} gate per period straddles the cut ($G$ for $i=0$ and $W_{i,i+1}$ for $1 \le i < N$); every other gate either acts strictly inside $B_i$ (conjugating $\rho_{B_i}$ unitarily and leaving $S(\rho_{B_i})$ invariant) or acts strictly outside $B_i$ (leaving $\rho_{B_i}$ unchanged). Because the state returns to $\rho$ at the end of the period, the single straddling gate cannot alter $S(\rho_{B_i})$ either. Hence every prefix entropy $S(\rho_{B_i})$—and therefore every nonnegative increment
+\[
+d_i = \log q + S(\rho_{B_{i-1}}) - S(\rho_{B_i}) = D(\rho_{B_i}\|\rho_{B_{i-1}}\otimes\tau_q)
+\qquad (1 \le i \le N)
+\]
+—is independent of the intra-period time slice, with $d_1 = D(\eta\|\sigma\otimes\tau_q)$ at the slice immediately before $G$.
+
+At the slice immediately before lead gate $W_{j,j+1}$ ($1 \le j < N$), denote the marginal on $B_j$ by $x$, the marginal on $B_j$ immediately after $W_{j,j+1}$ by $y$, and set $t = \rho_{B_{j-1}}\otimes\tau_q$ (which is unchanged across $W_{j,j+1}$). Passing the actual state on $B_{j+1}$ and the reference $x\otimes\tau_q$ through $W_{j,j+1}$ and tracing out site $j+1$ gives, by data processing,
+\begin{equation}\label{eq:prefix_step}
+d_{j+1} \ge D(y \| z),\qquad z = (\id_{B_{j-1}}\otimes P_j)(x),\qquad D(x\|t) = D(y\|t) = d_j.
+\end{equation}
+If $\delta_j = 0$, then $z = t$ and $d_{j+1} \ge d_j$ immediately, yielding $T=N$ for exact DU leads.
+
+For general $\delta_j > 0$, we prove the weighted-norm lower bound (cf.\ Gao and Rouz\'e~\cite[Lemma~2.2, Eq.~(24)]{GR21}). Assume first that $x, y, t$ are strictly positive. Define $L_t(U) = \int_0^\infty (t+sI)^{-1} U (t+sI)^{-1}\,ds$ and the positive definite weighted Hilbert--Schmidt norm $|U|_t^2 = \Tr[U^\dagger L_t(U)]$. By the integral representation of $\log$, $L_t$ is the Fr\'echet derivative of $v \mapsto \log v$ at $t$ and satisfies $L_t(t) = I$. For any density matrix $v \le C t$ ($C > 1$), let $U = v - t$ and $t_a = t + a U$ ($a \in [0,1]$). Differentiating $D(t_a\|t)$ twice gives $\frac{d^2}{da^2} D(t_a\|t) = |U|_{t_a}^2$ (since $\Tr[t_a L_{t_a}(U)] = \Tr U = 0$), with vanishing value and first derivative at $a=0$. Because $t_a \le (1 + a(C-1))t$, operator monotonicity of inversion gives $(t_a + sI)^{-1} \ge [(1+a(C-1))t + sI]^{-1}$; replacing both factors in $\Tr(U^\dagger A U A)$ in turn and rescaling $s$ yields
+\[
+D(v\|t) \ge |U|_t^2 \int_0^1 \frac{1-a}{1 + a(C-1)}\,da = k(C)\,|U|_t^2.
+\]
+Here $x, y \le q^2 t$: averaging the $q$ conjugations of a state on $B_j$ by powers of $\diag(1, \omega, \ldots, \omega^{q-1})$ on site $j$ ($\omega = e^{2\pi i/q}$) retains the identity term and dominates $q^{-1}$ times the state by the sum of its $q$ diagonal spin blocks, each bounded by $\rho_{B_{j-1}}\otimes I_q = q t$. Next, for positive $A, B$, $B^{-1} - A^{-1} + A^{-1}(B-A)A^{-1} = (A^{-1}-B^{-1})B(A^{-1}-B^{-1}) \ge 0$; integrating with $A = t+sI$ and $B = z+sI$ yields the tangent bound $\log z - \log t \le L_t(z-t)$. Therefore, since $\Tr(z-t)=0$ and $L_t(t)=I$,
+\[
+D(y\|z) \ge D(y\|t) - \Tr\big[(y-t)L_t(z-t)\big]
+\ge d_j - |y-t|_t\,|z-t|_t
+\ge d_j - \delta_j |y-t|_t |x-t|_t
+\ge \big(1 - \delta_j/k(q^2)\big)d_j.
+\]
+In the penultimate step, diagonalizing $\rho_{B_{j-1}}$ decomposes $|U|_t^2$ into a positive weighted sum of squared Hilbert--Schmidt norms over matrix blocks on site $j$, each traceless for $U = x-t$ and contracted by $\delta_j$ under $P_j$; no dimension of $B_{j-1}$ enters. Taking the positive part gives $d_{j+1} \ge f_q(\delta_j)d_j$. Mixing $\rho$ with $\varepsilon \tau_D$ and letting $\varepsilon \downarrow 0$ removes the full-rank restriction by continuity. Iterating and summing proves~\eqref{eq:prefix_ent}.
+
+For the full-length correlation identity on exact DU leads, write $A' = \Phi^*(A)$. For $1 \le t \le N$, split $t = r + s$ with $r = \lceil t/2\rceil$. By the advancing-endpoint proof of~\eqref{eq:op_cancel}, $\alpha^r(A) - \alpha^{r-1}(A')$ has zero partial trace over site $\min(2r, N)$ alone. Meanwhile, for any impurity observable $B$, $\alpha^{-s}(B)$ is supported on $S \cup \{1,\ldots,2s-1\}$ for $s \ge 1$ (and on $S$ for $s=0$), strictly to the left of $\min(2r, N)$ even when $t = N$ is odd. Thus $D^{-1}\Tr[B\alpha^t(A)] = D^{-1}\Tr[B\alpha^{t-1}(A')]$; iterating at $A=B=Z_0$ gives $C(t) = a^t$ for $0 \le t \le N$ and hence $V \le (1+N\kappa)^{-1}$ via the Gram argument of Theorem~\ref{thm:exchange}. Finally, for $0 < u = e/k(q^2) < 1$, $H_N(f_q) \ge [1-(1-u)^N]/u \ge [1 - e^{-Nu}]/u \ge (1 - e^{-1})\min(N, 1/u)$.
+\end{proof}
+
+\section{Exact worst-case transverse variance and localized obstruction}\label{sec:transverse}
+
+Return to qubits ($d=q=2$) with the exchange impurity $G_\theta$ ($0 \le c = \cos\theta \le 1$). For any Pauli $A \in \{X, Y, Z\}$ on site $0$, let $V_A = D^{-1}\sum_j \langle j|A_0|j\rangle^2$ denote its full-spectrum diagonal variance in a Floquet eigenbasis. The next theorem optimizes over \emph{all} leads—interacting or free—subject to prescribed bond caps $\delta_j \le e_j$.
+
+\begin{theorem}[Exact worst-case transverse variance]\label{thm:transverse}
+Given bond caps $0 \le e_j \le 1$ ($1 \le j < N$), define the effective variance length and localized weight
+\begin{equation}\label{eq:H_w_def}
+H = \sum_{i=1}^N \prod_{j=1}^{i-1} R(e_j),\qquad
+w = \frac{1}{1 + R(c) H}.
+\end{equation}
+For every $N \ge 2$, maximizing over all qubit leads with $\delta_j \le e_j$ and all orthonormal Floquet eigenbases,
+\begin{equation}\label{eq:exact_VX}
+\max V_X = \max V_Y = w,\qquad
+V_Z \le \frac{1}{1 + R(c^2) H}.
+\end{equation}
+There exists a maximizing lead and eigenbasis for $X_0$ in which every eigenvector obeys $|\langle j|X_0|j\rangle| = \sqrt{w}$. Consequently, for size-dependent exchange and cap profiles, uniform weak ETH of the boundary spin across all allowed leads and bases holds if and only if $R(c)H \to \infty$. For a uniform positive cap $e_j = e > 0$,
+\begin{equation}\label{eq:w_inf}
+H = \frac{1+e}{2e}\big(1 - R(e)^N\big),\qquad
+w \longrightarrow w_\infty = \left(1 + R(c)\frac{1+e}{2e}\right)^{-1} > 0 \quad (N\to\infty),
+\end{equation}
+and the uniform entropy coefficient in~\eqref{eq:prefix_ent} has optimal order $\min(N, 1/e)$ at fixed $0 \le c < 1$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Upper bounds.} Equip operators with the normalized Hilbert--Schmidt inner product $\langle A, B\rangle = D^{-1}\Tr(A^\dagger B)$. For a traceless $F$-invariant Hermitian operator $M$, transport it forward in the state direction ($M \mapsto U M U^\dagger$ across each gate) and let $M_i$ be its orthogonal projection onto $B_i$ (normalized partial trace over the complement with identities reinserted). By the single-crossing invariance of Theorem~\ref{thm:prefix}, $\|M_i\|^2$ is independent of the intra-period slice; put $b_0 = \|M_0\|^2$ and $b_i = \|M_i - M_{i-1}\|^2 = \|M_i\|^2 - \|M_{i-1}\|^2$ ($1 \le i \le N$).
+
+Immediately before lead gate $W_{j,j+1}$ ($j \ge 1$), set $m = M_{j+1} - M_{j-1}$, let $P$ project onto operators supported on $B_j$ orthogonal to $B_{j-1}$ (tensors traceless on site $j$ and identity on site $j+1$), and let $Q$ project onto the pullback $W_{j,j+1}^\dagger (\operatorname{ran} P) W_{j,j+1}$. For any $u \in \operatorname{ran} P$ and $v \in \operatorname{ran} Q$, expanding in an orthonormal basis on $B_{j-1}$ shows $|\langle u, v\rangle| \le \delta_j \|u\|\|v\|$. Since $W_{j,j+1}$ commutes with projection onto $B_{j+1}$ and fixes $B_{j-1}$, we have $\|Pm\|^2 = \|Qm\|^2 = b_j$ and $\|m\|^2 = b_j + b_{j+1}$. Hence
+\[
+2 b_j = \langle m, Pm + Qm\rangle \le \|m\|\,\|Pm + Qm\|
+\le \sqrt{b_j + b_{j+1}}\sqrt{2(1+\delta_j)b_j},
+\]
+which rearranges to $b_{j+1} \ge R(\delta_j) b_j \ge R(e_j) b_j$ (trivially also if $b_j = 0$).
+
+For a boundary Pauli $A \in \{X_0, Y_0, Z_0\}$ with channel multiplier $p \in \{c, c, c^2\}$, let $a_0 = \langle M, A\rangle = \langle M, G_\theta^\dagger A G_\theta\rangle$ (equal by stationarity before and after $G_\theta$). By the exchange channel formula, $G_\theta^\dagger A G_\theta - p A$ is orthogonal to the entire site-$0$ algebra, has squared norm $1 - p^2$, and has inner product $(1-p)a_0$ with $M_1 - M_0$ immediately before $G_\theta$. Cauchy--Schwarz gives $b_1 \ge (1-p)^2 a_0^2/(1-p^2) = R(p)a_0^2$ (also for $p=1$). Combining with $b_0 \ge a_0^2$ and iterating $b_{j+1} \ge R(e_j) b_j$ gives $\|M\|^2 \ge (1 + R(p)H)a_0^2$. Choosing $M$ to be the diagonal part of $A$ in a Floquet eigenbasis gives $\|M\|^2 = a_0 = V_A$, proving the upper bounds in~\eqref{eq:exact_VX}.
+
+\textbf{Attainment by a localized reflection mode.} For $x \in [0,1]$, let $B(x)$ be the adjacent fermionic lift of the real one-body reflection $U(x) = \left(\begin{smallmatrix}x & \sqrt{1-x^2}\\ \sqrt{1-x^2} & -x\end{smallmatrix}\right)$ on $(|10\rangle, |01\rangle)$ (acting as $1, -1$ on $|00\rangle, |11\rangle$). With $P_{\rm ph} = \diag(1, i)$ on the right spin, direct multiplication gives $B(x) = P_{\rm ph} G_{\arccos x} P_{\rm ph}$, so $B(x)$ has channel multipliers $(x, x, x^2)$ and channel norm $\delta = x$. Place $B(x_j)$ on bond $j$ with $x_0 = c$ and $x_j = e_j$ ($1 \le j < N$), executing odd bonds then even bonds including bond $0$. In one-body space, each layer fixes the normalized real vector
+\begin{equation}\label{eq:refl_mode}
+v_i = \sqrt{w}\prod_{j=0}^{i-1}\sqrt{R(x_j)} \qquad (0 \le i \le N),
+\end{equation}
+because $(1, \sqrt{R(x)})$ is a $+1$-eigenvector of $U(x)$ (with amplitudes zero after any bond where $x_j=1$). Writing the full period as $P_1 G_\theta P_1 W$ (where $P_1$ is $P_{\rm ph}$ on site $1$) and conjugating by $P_1^\dagger$ on the left and $P_1$ on the right gives $G_\theta (P_1 W P_1)$; for $N \ge 2$, the even lead layer misses site $1$, so both $P_1$ factors are absorbed into bond $1$, preserving its channel norm $\delta_1 = e_1$ and leaving site $0$ untouched.
+
+In the reflection frame, extend $v$ to an orthonormal one-body eigenbasis of $U$. For every wedge $u$ of the remaining modes, $u$ and $v \wedge u$ share the same many-body quasienergy (since $Uv = v$). Taking the equal superpositions $(u \pm v \wedge u)/\sqrt{2}$ yields an orthonormal Floquet eigenbasis in which every eigenvector satisfies $\langle X_0\rangle = \pm v_0 = \pm\sqrt{w}$, because $X_0$ creates or annihilates site $0$ with no spectator sign and matrix element $v_0$. Using relative phases $\pm i$ achieves $\max V_Y = w$.
+
+Finally, for a qubit $\|\rho_0 - \tau_2\|_1^2 = \langle X_0\rangle^2 + \langle Y_0\rangle^2 + \langle Z_0\rangle^2$, so Markov's inequality bounds $\Prob(\|\rho_0 - \tau_2\|_1 \ge \epsilon) \le 3w/\epsilon^2$ (as $R(c^2) \ge R(c)$). Conversely, if $R(c)H$ stays bounded along a subsequence, the maximizing basis violates weak ETH at a fixed tolerance (and for $Z_0$ alone, the reflection occupation basis has $V_Z \ge w^2 > 0$). For the entropy-cost obstruction at fixed $0 \le c < 1$ and uniform cap $e > 0$, the uniform mixture of the $+X_0$ half of the maximizing basis has $\log D - S(\rho) = \log 2$ and $\Tr(X_0 \sigma) = \sqrt{w}$, hence $D(\eta\|\sigma\otimes\tau_2) \ge (1-c)^2 w / 2$ by~\eqref{eq:pinsker}; thus no uniform entropy coefficient in~\eqref{eq:prefix_ent} can exceed $2\log 2/[(1-c)^2 w] = \Theta_c(\min(N, 1/e))$.
+\end{proof}
+
+\begin{corollary}[Failure of weak ETH in every eigenbasis at fixed positive error]\label{cor:allbasis}
+Fix $0 < e \le c < 1$, $N \ge 2$, and the homogeneous reflection profile of~\eqref{eq:w_inf}. Append the common single-spin phase gate $\diag(1, e^{i\varphi})$ on every bath site $1,\ldots,N$ at the start of each period (each phase is absorbed into the input of the first lead gate meeting that spin, keeping $G_\theta$ unchanged and $\delta_j = e$ on every bond). Set $g_* = 2(1 - \sqrt{1-e^2})$. For every $\varphi$ satisfying $|\varphi| < g_*\sqrt{w_\infty}/8$ outside a countable exceptional set independent of $N$, every Floquet eigenbasis at every length $N \ge 2$ obeys
+\begin{equation}\label{eq:allbasis_lower}
+V_Z \ge \frac{w_\infty^2}{16}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Work in the reflection frame, which commutes with the bath phase insertion and preserves $Z_0$. Write the unphased one-body period as $U = L_{\rm ev} M_{\rm od}$, where both layers are Hermitian involutions. Let $A$ be the $N \times (N+1)$ matrix whose row $j$ ($0 \le j < N$) has entries $(-\sqrt{(1-x_j)/2}, \sqrt{(1+x_j)/2})$ in columns $j, j+1$ (the $-1$-eigenvector of $U(x_j)$). Then $L_{\rm ev} - M_{\rm od} = 2 A^\dagger J A$ with $J = \diag((-1)^{j+1})$. Separating the two diagonals of $A^\dagger$ and using $x_j \ge e$ gives $\|A^\dagger y\| \ge (\sqrt{(1+e)/2} - \sqrt{(1-e)/2})\|y\| = \sqrt{g_*/2}\,\|y\|$. Thus $A$ has full row rank $N$, kernel $\C v$, and singular values at least $\sqrt{g_*/2}$ on $v^\perp$; hence $\|(U-I)b\| = \|(L_{\rm ev}-M_{\rm od})M_{\rm od} b\| \ge g_* \|b\|$ on $v^\perp$.
+
+The phase-modified one-body period $U' = U\,\diag(1, e^{i\varphi},\ldots,e^{i\varphi})$ satisfies $\|U' - U\| \le |\varphi|$ and $\|(U'-I)v\| \le |\varphi|$. Expanding $v$ in an eigenbasis of $U'$ yields a unit eigenvector $u$ of $U'$ with eigenvalue within $|\varphi|$ of $1$, so $\|(U-I)u\| \le 2|\varphi|$. Its component orthogonal to $v$ has norm $b \le 2|\varphi|/g_*$; choosing a phase gives $\|u-v\|^2 = 2(1-\sqrt{1-b^2}) \le 2b^2$, hence $|u_0| \ge \sqrt{w_\infty} - \sqrt{2}b \ge \sqrt{w_\infty}/2$ whenever $|\varphi| < g_*\sqrt{w_\infty}/8$. Thus the occupation basis containing $u$ has $V_Z \ge |u_0|^4 \ge w_\infty^2/16$.
+
+To extend~\eqref{eq:allbasis_lower} to \emph{every} many-body eigenbasis, write $F_\varphi = F_0 e^{i\varphi K}$ where $K = \sum_{j=1}^N n_j$ counts bath excitations. At fixed $N$, the number of distinct eigenvalues of $F_\varphi$ equals $\rank[I, F_\varphi, \ldots, F_\varphi^{D-1}]$, so away from the finitely many zeros per period of a maximal nonzero polynomial minor in $e^{i\varphi}$, the number of distinct eigenvalues is locally constant. At any such regular $\varphi$, compactness of unitary diagonalizations shows that each eigenspace projection $P$ of eigenvalue $\lambda$ varies continuously ($P_h \to P$ as $h\to 0$) with unchanged multiplicity, giving
+\[
+P\frac{F_{\varphi+h} - F_\varphi}{h} P_h = \frac{\lambda_h - \lambda}{h} P P_h \longrightarrow i\lambda P K P,
+\]
+so taking traces shows $P K P$ is scalar on the eigenspace. Because total occupation $K + n_0$ commutes with $F_\varphi$, any two distinct total occupations in the same eigenspace can differ by at most $1$ and must force $n_0 = 0$ and $n_0 = 1$, respectively. However, any eigenvector of $F_\varphi$ with definite $n_0 \in \{0,1\}$ must be the vacuum or the completely filled state: the one-body orbit $\{(U')^k e_0\}_{k\in\Z}$ spans $\C^{N+1}$ (if an eigenvector $a$ of $U'$ has $a_0 = 0$, alternating across bonds $0,1,\ldots,N-1$ with nonzero transmissions forces $a \equiv 0$), so vanishing interior contraction (for $n_0=0$) or vanishing exterior multiplication (for $n_0=1$) by $e_0$ propagates to every site, forcing $|0\cdots 0\rangle$ or $|1\cdots 1\rangle$. Their bath counts $0$ and $N \ge 2$ are incompatible with scalar $PKP$. Therefore $n_0$, and hence the compression of $Z_0$, is scalar on every eigenspace, so every eigenbasis attains the exact occupation variance~\eqref{eq:allbasis_lower}. Taking the countable union of exceptional sets over $N \ge 2$ completes the proof.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_prefix_and_transverse_optimum.pdf}
+\caption{Imperfect open leads and exact worst-case variances (Theorem~\ref{thm:transverse} and Corollary~\ref{cor:allbasis}). (a)~Exact maximum transverse variance $w(N,e)$ at $c=0.8$ for $e \in \{0, 0.04, 0.12, 0.24\}$ (curves) matching direct one-body diagonalization of the localized reflection mode~\eqref{eq:refl_mode} (markers) to $<3.5\times 10^{-15}$. (b)~Longitudinal variance $V_Z$ at $c=0.8$, $e=0.12$, $\varphi = 10^{-3}$ compared with the Theorem~\ref{thm:transverse} ceiling $[1+R(c^2)H]^{-1}$, the violated unperturbed DU $T=\lceil N/2\rceil$ ceiling, and the basis-independent Corollary~\ref{cor:allbasis} floor $w_\infty^2/16$.}
+\label{fig:prefix}
+\end{figure}
+
+\section{A strict obstruction for longitudinal polarization}\label{sec:longobst}
+
+Unlike $X_0$ and $Y_0$, the longitudinal bound $V_Z \le [1+R(c^2)H]^{-1}$ in Theorem~\ref{thm:transverse} is strictly unattained in the generic interior regime because the exchange current mixes $Z_1$ with transverse two-site correlations $X_0 Y_1 - Y_0 X_1$.
+
+\begin{theorem}[Strict longitudinal obstruction]\label{thm:longobst}
+Fix $0 < c < 1$ and $0 \le e_1 < 1$. For $N = 2$, or for $N \ge 3$ with $e_2 > 0$, the maximum of $V_Z$ over all leads with $\delta_j \le e_j$ and all eigenbases is strictly smaller than $[1 + R(c^2)H]^{-1}$. More precisely, for $N \ge 3$, every fixed $0 \le E < 1$, and all $0 \le e_1 \le E$, there exists $\epsilon(c,E) > 0$, independent of $N$ and of the entire cap profile $(e_1,\ldots,e_{N-1})$, such that
+\begin{equation}\label{eq:strict_long}
+V_Z \le \frac{1 - \epsilon(c,E)\,e_2}{1 + R(c^2)H}.
+\end{equation}
+By contrast, for $e_1 = 1$ and $N \ge 2$ the exact maximum is $(1+c^2)/2$, and for $N=1$ with $0 \le c < 1$ it is $1/2$.
+\end{theorem}
+
+\begin{proof}
+First assume equality $V_Z = [1+R(c^2)H]^{-1}$ is attained and normalize the stationary diagonal operator $M$ by $V_Z^{-1}$ so that $\langle M, Z_0\rangle = 1$ and $\|M\|^2 = 1 + R(c^2)H$. Every inequality in the proof of Theorem~\ref{thm:transverse} must saturate: $b_0 = 1$, $b_1 = R(c^2)$, $b_2 = R(e_1) b_1 > 0$, and $b_3 = R(e_2) b_2$ (when $N \ge 3$). Saturation at $G_\theta = \exp[-i\theta(X_0 X_1 + Y_0 Y_1)/2]$ forces $M_1 = (Z_0 + G_\theta^\dagger Z_0 G_\theta)/(1+c^2) = Z_0 + v$ immediately before $G_\theta$ and $M_1 = (Z_0 + G_\theta Z_0 G_\theta^\dagger)/(1+c^2) = Z_0 + u$ immediately after $G_\theta$. Because $O$ acts immediately after $G_\theta$, the two-site projections immediately before and after $W = W_{1,2}$ are $Z_0 + u$ and $Z_0 + v$, respectively, where
+\[
+u = t Z_1 + k(X_0 Y_1 - Y_0 X_1),\qquad
+v = t Z_1 - k(X_0 Y_1 - Y_0 X_1),\qquad
+t = \frac{s^2}{1+c^2},\quad k = \frac{cs}{1+c^2}.
+\]
+Set $e = e_1$. Saturation of Cauchy--Schwarz at bond $1$ in Theorem~\ref{thm:transverse} forces
+\begin{equation}\label{eq:bond1_sat}
+P_1(u) = e v,\qquad
+M_2^{\rm before} = Z_0 + \frac{u + W^\dagger v W}{1+e},
+\end{equation}
+and symmetrically $P_1^*(v) = e u$; in particular, $P_1$ acts on $(X, Y, Z)$ by $(-e, -e, e)$, since $t, k > 0$. Subtracting $Z_0 + u$ from $M_2^{\rm before}$ and $Z_0 + v$ from $W M_2^{\rm before} W^\dagger$, and commuting the disjoint gate $G_\theta$ immediately ahead of $W_{2,3}$, the site-$2$ increments immediately after and immediately before bond $2$ are
+\begin{equation}\label{eq:AB_inc}
+A = \frac{W^\dagger v W - e u}{1+e},\qquad
+B = G_\theta\,\frac{W u W^\dagger - e v}{1+e}\,G_\theta^\dagger.
+\end{equation}
+When $N=2$, stationarity forces $B = A$; when $N \ge 3$ and $e_2 > 0$, saturation at bond $2$ gives $P_2(B) = e_2 A$. Because $\|A\| = \|B\|$ and $P_2/e_2$ is a contraction on traceless site-$2$ operators acting trivially on sites $0,1$, $P_2/e_2$ must preserve the norm of every Pauli component on sites $0,1$ of $B$. In particular, $B$ must have zero $Z_0$ component (since $A$ has none), and the total squared norm of the $(X_0, Y_0)$ components of $B$ must equal that of $A$.
+
+Write $X' = W X_1 W^\dagger$, $Y' = W Y_1 W^\dagger$, $Z' = W Z_1 W^\dagger$. Before conjugation by $G_\theta$, the numerator $W u W^\dagger - e v$ has no $Z_0$ component; its site-$0$ components are $I_0 \otimes t(Z'-eZ_1)$, $X_0 \otimes k(Y'+eY_1)$, and $-Y_0 \otimes k(X'+eX_1)$. Conjugation by $G_\theta$ rotates $(X_0 I_1, Z_0 Y_1)$ and $(Y_0 I_1, Z_0 X_1)$ by angle $\theta$ and leaves their orthogonal complements disjoint from $Z_0 Y_1$ and $Z_0 X_1$. Since $k > 0$ and $\sin\theta = s > 0$, vanishing of the $Z_0 X_1$ and $Z_0 Y_1$ components of $B$ forces
+\begin{equation}\label{eq:tr1_zero}
+\Tr_1 X' = \Tr_1 Y' = 0,
+\end{equation}
+where $\Tr_1$ traces out site $1$ leaving site $2$. Any traceless Hermitian involution on two qubits with no pure right-site term has the form $a\cdot\vec{\sigma}\otimes I + \sum_{ij} D_{ij}\sigma_i\otimes\sigma_j$ ($a \in \R^3, D \in \R^{3\times 3}$); squaring it shows its bilinear part is $-2\operatorname{cof}(D)$ and its right-only part is $2 a^T D$, so $\rank(D) \le 1$ and $a^T D = 0$. Combining~\eqref{eq:tr1_zero} with $P_1(X) = -eX$, $P_1(Y) = -eY$ gives
+\[
+X' = -e X_1 + \sqrt{1-e^2}\,U_1 V_2,\qquad
+Y' = -e Y_1 + \sqrt{1-e^2}\,S_1 T_2,
+\]
+for Pauli operators along unit vectors $u', v', s', t' \in \R^3$ (with $u' \perp \hat{x}$ and $s' \perp \hat{y}$ when $e > 0$). The site-$1$-only vector of $Z' = [X',Y']/(2i)$ is $e^2 \hat{z} + (1-e^2)(v'\cdot t')(u'\times s')$, which must equal $P_1(Z) = e \hat{z}$. If $0 < e < 1$, then $u'\times s' \neq 0$ is parallel to $\hat{z}$, forcing $u' = \pm\hat{y}$ and $s' = \pm\hat{x}$; then the site-$2$-only term of $\{X', Y'\} = 0$ forces $(\hat{x}\cdot s')t' + (\hat{y}\cdot u')v' = 0$, hence $|v'\cdot t'| = 1$ and $e^2 \pm (1-e^2) = e$, which has no solution in $(0,1)$. If $e = 0$, then $Z' = [U_1 V_2, S_1 T_2]/(2i)$ has vanishing site-$1$-only term, so $Z'$ lives purely on site $2$ and unit norm forces $S_1 = \pm U_1$ (absorb the sign into $T_2$) and $v' \perp t'$, making $V_2, T_2, Z'$ pairwise orthogonal on site $2$. Thus the $Z_0 I_1$ components of $G_\theta(X_0 U_1)G_\theta^\dagger$ and $G_\theta(Y_0 U_1)G_\theta^\dagger$ must vanish separately. Since $X_0 Y_1$ and $Y_0 X_1$ acquire $Z_0 I_1$ coefficients $\pm c s \neq 0$, this forces $U_1 = \pm Z_1$. Then $G_\theta(X_0 Z_1)G_\theta^\dagger = c X_0 Z_1 \pm s I_0 Y_1$ and $G_\theta(Y_0 Z_1)G_\theta^\dagger = c Y_0 Z_1 \mp s I_0 X_1$, reducing the squared $(X_0, Y_0)$-norm of $B$ to $2k^2 c^2 < 2k^2$ (that of $A$), a contradiction.
+
+For the length-independent strict factor~\eqref{eq:strict_long}, suppose a sequence of leads with $0 \le e_1 \le E < 1$, $e_2 > 0$ has $V_Z [1+R(c^2)H] = 1 - o(e_2)$. Put $r_j = R(e_j)$ and $H_3 = 1 + r_3 + \cdots + r_3\cdots r_{N-1}$ ($H_3=1$ at $N=3$). Summing the recursion from $b_3$ onward bounds the excess squared norm $\|M\|^2 - (1 + R(c^2)H)$ below by
+\[
+(b_0 - 1) + H(b_1 - R(c^2)) + (1 + r_2 H_3)(b_2 - r_1 b_1) + H_3(b_3 - r_2 b_2).
+\]
+Because $H = 1 + r_1(1 + r_2 H_3)$ obeys $H \le 2(1 + r_2 H_3)$ and $H \le 3 H_3$, all three differences $b_1 - R(c^2)$, $b_2 - r_1 b_1$, and $b_3 - r_2 b_2$ are $o(e_2)$. Moreover, the three collision residuals $G_\theta^\dagger A G_\theta - p_A A$ are pairwise orthogonal, giving $b_1 \ge R(c^2) + R(c)(m_X^2 + m_Y^2)$ and hence $b_0 \to 1$. With $y = \langle A, P_2(B)\rangle / b_2 \in (-1, e_2]$ (where $b_2 \ge R(E)R(c^2) > 0$), the projection bound at bond $2$ gives $b_3 - r_2 b_2 \ge b_2 \cdot 2(e_2 - y)/[(1+y)(1+e_2)]$, forcing $y/e_2 \to 1$. Passing to a convergent subsequence of $(e_1, W_{1,2}, P_2/e_2)$ and local projections recovers exact saturation of~\eqref{eq:bond1_sat}--\eqref{eq:AB_inc} with a limiting contraction taking $B$ to $A$, yielding the same contradiction. Finally, at $e_1 = 1$ ($N\ge 2$), the reflection frame with $x_1=1$ isolates sites $0,1$ with mode weights $(1\pm c)/2$ and sum of squares $(1+c^2)/2$; at $N=1$, the singly occupied states have $z_j = 0$ and $\{|00\rangle, |11\rangle\}$ yield $V_Z = 1/2$.
+\end{proof}
+
+\section{Longitudinal participation bound and exact zero-cap optimum for free leads}\label{sec:free}
+
+Restrict each lead gate $W_{j,j+1}$ ($1 \le j < N$) to the adjacent fermionic lift of an arbitrary complex $2\times 2$ one-body unitary $U_j$ on $(|10\rangle, |01\rangle)$, with diagonal modulus $r_j = |(U_j)_{11}| = |(U_j)_{22}|$. Stripping single-site input/output phases reduces $U_j$ to an exchange gate, so its same-site channel has singular values $(r_j, r_j, r_j^2)$ and $\delta_j = r_j$. Write $\calV_N(c, e)$ for the maximum of $V_Z$ over all such free leads with $r_j \le e$ and all Floquet eigenbases. Define
+\begin{equation}\label{eq:g_K_Q}
+g(\lambda) = \frac{1-c^2}{|\lambda - c|^2},\qquad
+K = \frac{1+c}{1-c},\qquad
+Q = \frac{1+c^2}{1-c^2}.
+\end{equation}
+
+\begin{theorem}[Free-lead participation bound and exact zero-cap maximum]\label{thm:free}
+For $0 \le c < 1$, $N \ge 2$, and $0 < e \le 1/2$, put $d_e = -\log(1-e^2)$ and $b = (1 - \log 2)/2$. Then
+\begin{equation}\label{eq:part_bound}
+\max\!\big\{(N+1)^{-1},\, w^2\big\} \le \calV_N(c,e)
+\le \frac{Q}{N} + \frac{8ce}{(1-c)^2 N} + 4K^2\sqrt{\frac{d_e}{N}}
++ \frac{8K^2 d_e}{b}\big(1 + \log_2(1/e^2)\big) + K^2 e^2,
+\end{equation}
+where $w$ is the homogeneous-cap value in~\eqref{eq:w_inf}. For exact dual-unitary free leads ($e = 0$), putting $a_N = 1 - c^2 + N(1+c^2)$, $D_N = \sqrt{a_N^2 - 4N^2 c^2}$, and $z = 2Nc/(a_N + D_N)$, the exact maximum has the closed form
+\begin{equation}\label{eq:V_zero_closed}
+\calV_N(c,0) = \frac{1-c^2}{D_N}\left(2\,\frac{1 + c z^N}{1 - c z - (z-c)z^N} - 1\right),
+\end{equation}
+attained uniquely among occupation variances at total bath cycle phase $\beta = \pi$ (and minimized at $\beta = 0$) for $0 < c < 1$. At fixed $0 < c < 1$,
+\begin{equation}\label{eq:du_gap_N2}
+\big(1 + N R(c^2)\big)^{-1} - \calV_N(c,0) = \frac{2 c^2}{(1-c^2)^2 N^2} + O_c(N^{-3}),
+\end{equation}
+pinning the unrestricted (possibly interacting) dual-unitary longitudinal maximum to within error $O_c(N^{-2})$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Alternating-Laurent Gram determinant.} Denote the $(N+1)\times(N+1)$ one-body period by $U$ and the site-$0$ basis vector by $p = e_0$. For $1 \le n \le N$, we claim that the Gram determinant of $p, Up, \ldots, U^n p$ equals
+\begin{equation}\label{eq:gram_det}
+\det\big(\langle U^a p, U^b p\rangle\big)_{0\le a,b\le n}
+= (1-c^2)^n \prod_{j=1}^{n-1}(1 - r_j^2)^{n-j}.
+\end{equation}
+Indeed, shifting exponents and reordering to the alternating Laurent sequence $p$, $Up$, $U^{-1}p$, $U^2 p$, $U^{-2}p$, $\ldots$ (cf.\ Simon~\cite[Eqs.~(2.13)--(2.16)]{Simon06}) preserves the Gram determinant. The $k$-th vector ($k \ge 0$) reaches site $k$ and no farther: positive powers first reach site $1$ via $G_\theta$ and advance two sites per period, while negative powers first reach site $2$ via $O^\dagger G_\theta^\dagger$ and advance two sites per period. On either outermost path every bond transmission is forced, so the squared entry at site $k \ge 1$ equals $(1-c^2)\prod_{j=1}^{k-1}(1-r_j^2)$. The column array is triangular, and multiplying its squared diagonal entries proves~\eqref{eq:gram_det}.
+
+For $e < 1$, \eqref{eq:gram_det} is strictly positive at $n=N$, so $p$ is cyclic, $U$ has simple spectrum $\{\lambda_i\}_{i=0}^N$, and all weights $w_i = |\langle u_i, p\rangle|^2$ are strictly positive. By Theorem~\ref{thm:crossover}, the maximum variance over eigenbases is $\sum_i w_i^2$, yielding the lower bound $\max((N+1)^{-1}, w^2)$ via Cauchy--Schwarz and~\eqref{eq:refl_mode}.
+
+\textbf{Heavy-mode mass control and dyadic summation.} Keep the first column $p$ and replace column $j$ ($1 \le j \le n$) by $(U^j p - c U^{j-1} p)/\sqrt{1-c^2}$, which has unit norm because $\langle p, U p\rangle = c$. In the eigenbasis of $U$, row $i$ of this transformed array has squared norm $x_i(n) = w_i(1 + n/g(\lambda_i))$. Its $(n+1)\times(n+1)$ Gram matrix has positive eigenvalues $l_1,\ldots,l_{n+1}$ summing to $n+1$ and determinant $\prod_{j=1}^{n-1}(1-r_j^2)^{n-j}$, so
+\begin{equation}\label{eq:ent_eigen}
+\sum_{j=1}^{n+1}(l_j - 1 - \log l_j) = \sum_{j=1}^{n-1}(n-j)\big[-\log(1-r_j^2)\big] \le \frac{n(n-1)}{2} d_e.
+\end{equation}
+Let $h(x) = 0$ on $[0,1]$ and $h(x) = x - 1 - \log x$ for $x > 1$ (convex and nondecreasing). Because the row Gram matrix has diagonal $\{x_i(n)\}$ and eigenvalues $\{l_j\}$ padded by zeros, majorization and~\eqref{eq:ent_eigen} imply
+\begin{equation}\label{eq:h_sum}
+\sum_i h(x_i(n)) \le \frac{n(n-1)}{2} d_e.
+\end{equation}
+Since $h(x)/x$ is increasing on $(1,\infty)$ with $h(2)/2 = b$ and $g \le K$, every mode with $w_i \ge 2K/n$ has $x_i(n) \ge n w_i/K \ge 2$, yielding the collective heavy-mode bound
+\begin{equation}\label{eq:heavy_mass}
+\sum_{w_i \ge 2K/n} w_i \le \frac{K n d_e}{2 b}.
+\end{equation}
+Now evaluate~\eqref{eq:h_sum} at $n = N$ and set $f_N(\lambda) = g(\lambda)/(N + g(\lambda)) \le K/N$, so $w_i = f_N(\lambda_i)x_i(N)$. On $1 < x \le 2$, $h(x) \ge (x-1)^2/8$; hence Cauchy--Schwarz gives
+\[
+\sum_{x_i \le 2} w_i^2 \le \sum_i w_i f_N(\lambda_i) + \frac{2K^2}{N^2}\sum_{1<x_i\le 2}(x_i-1)
+\le \sum_i w_i f_N(\lambda_i) + 4 K^2\sqrt{\frac{d_e}{N}},
+\]
+using $(N+1)N(N-1) \le N^3$. Modes with $x_i > 2$ and $w_i < 2K/N$ contribute at most
+\[
+\frac{2K}{N}\cdot\frac{K}{N}\sum_{x_i>2} x_i \le \frac{K^2 d_e}{b}.
+\]
+Partition $[2K/N, \infty)$ into dyadic intervals $[a, 2a)$; weights below $K^2 e^2$ contribute at most $K^2 e^2$ in total, and at most $2 + \log_2(1/e^2)$ intervals intersect $[K^2 e^2, 1]$. Taking $n = \lceil 2K/a\rceil \le N$ in~\eqref{eq:heavy_mass} bounds each interval's contribution by $2a \cdot K n d_e/(2b) \le 3K^2 d_e/b$, giving all error terms in~\eqref{eq:part_bound} except the first two.
+
+To estimate $\sum_i w_i f_N(\lambda_i)$, replace each lead gate $U_j$ by the monomial phased SWAP retaining its transmission phases, forming $U_*$. Each bond changes in operator norm by at most $e + 1 - \sqrt{1-e^2} \le 2e$, so $\|U - U_*\| \le 4e$. On the unit circle, factoring the denominator of $f_N$ via $z + z^{-1} = a_N/(Nc)$ gives
+\[
+f_N(\lambda) = \frac{1-c^2}{a_N - 2Nc\,\RePart\lambda}
+= \frac{1-c^2}{D_N}\left(1 + 2\RePart\sum_{j=1}^\infty z^j \lambda^j\right),
+\]
+with $D_N \ge N(1-c^2)$ and $0 \le z \le c$. Telescoping $\|U^j - U_*^j\| \le 4je$ yields
+\[
+\sum_i w_i f_N(\lambda_i) \le \langle p, f_N(U_*)p\rangle + \frac{8ce}{(1-c)^2 N}.
+\]
+Because $U_*$ is a phased cycle, every eigenvector has constant bath modulus, so $w_i^* = f_N(\lambda_i^*)$ and $\langle p, f_N(U_*)p\rangle = \sum_i (w_i^*)^2 \le (1 + N/Q)^{-1} \le Q/N$ by Theorem~\ref{thm:transverse}, completing~\eqref{eq:part_bound}.
+
+\textbf{Closed-form zero-cap optimum and $O(N^{-2})$ gap.} Let $\zeta = e^{i\beta}$ be the product of all bath link phases in $U_*$. Solving $(I - zU_*)^{-1}p$ along the $N$-cycle ($u = 1 + z(cu - i s b')$, $b' = \zeta z^N(cb' - i s u)$) gives
+\begin{equation}\label{eq:resolvent_cycle}
+\langle p, (I - zU_*)^{-1} p\rangle = \frac{1 - c\zeta z^N}{1 - c z + (z-c)\zeta z^N}.
+\end{equation}
+Substituting~\eqref{eq:resolvent_cycle} into $\langle p, f_N(U_*)p\rangle = \frac{1-c^2}{D_N}(2\RePart\langle p,(I-zU_*)^{-1}p\rangle - 1)$ with $A = 1-cz$, $B = (z-c)z^N$, $C = c z^N$ ($A > |B|$ for $c > 0$) yields
+\[
+\RePart\langle p,(I-zU_*)^{-1}p\rangle = \frac{A - BC + (B - AC)\cos\beta}{A^2 + B^2 + 2AB\cos\beta}.
+\]
+Its derivative with respect to $\cos\beta$ has numerator $-(A^2 - B^2)(B + AC) = -(A^2 - B^2)z^{N+1}(1-c^2) < 0$, so it is strictly decreasing in $\cos\beta$, uniquely maximized at $\beta = \pi$ and minimized at $\beta = 0$. This proves~\eqref{eq:V_zero_closed}. Expanding $f_N = g/N - g^2/N^2 + O_c(N^{-3})$ uniformly and using that the first $N$ moments of $U_*$ coincide with the Fourier coefficients $c^{|j|}$ of $g$ (and $c^{|j|}(|j|+Q)$ of $g^2$) yields $\langle p, f_N(U_*)p\rangle = Q/N - [Q^2 + 2c^2/(1-c^2)^2]/N^2 + O_c(N^{-3})$. Subtracting from $(1+N/Q)^{-1} = Q/N - Q^2/N^2 + O_c(N^{-3})$ proves~\eqref{eq:du_gap_N2}.
+\end{proof}
+
+\section{Majorana Gaussian leads with pairing}\label{sec:pairing}
+
+Introduce the Jordan--Wigner Majorana operators $\gamma_{j,1} = (\prod_{k<j} Z_k) X_j$ and $\gamma_{j,2} = (\prod_{k<j} Z_k) Y_j$ ($0 \le j \le N$), which are Hermitian, square to $I$, and anticommute at distinct indices. Call a lead gate \emph{Gaussian} (matchgate; Jozsa and Miyake~\cite[Theorem~3]{JM08}) if its forward conjugation preserves the real four-dimensional span of the Majoranas on its bond via a matrix in $\SO(4)$ and fixes all other Majoranas. This class strictly enlarges Section~\ref{sec:free} by allowing pair creation and annihilation (e.g., $XX - YY$ rotations). Write $\calG_N(c,e)$ for the maximum of $V_Z$ over all Gaussian leads with $\delta_j \le e$ and all eigenbases.
+
+\begin{theorem}[Pairing does not enlarge the free optimum or order]\label{thm:pairing}
+For $0 \le c < 1$, $N \ge 2$, and $0 \le e \le 1/2$, all bounds~\eqref{eq:part_bound}--\eqref{eq:du_gap_N2} hold verbatim with $\calV_N(c,e)$ replaced by $\calG_N(c,e)$. In particular, at zero cap ($e=0$), the maximum longitudinal variance over eigenbases for every individual Gaussian lead equals that of a number-conserving phased SWAP bath whose cycle phase is the $\SO(2)$ rotation angle accumulated around the bath cycle.
+\end{theorem}
+
+\begin{proof}
+Let $O \in \SO(2N+2)$ be the orthogonal matrix acting on Majorana coefficient columns for one forward period. Writing a single lead gate in $2\times 2$ blocks as $\left(\begin{smallmatrix}A & B \\ C & D\end{smallmatrix}\right)$, tracing out the right spin shows that its left channel acts on $(X_j, Y_j)$ by $A$ and on $Z_j = -i\gamma_{j,1}\gamma_{j,2}$ by $\det A$. Hence the cap $\delta_j \le e$ is equivalent to $\|A\|_\infty \le e$, which by orthogonality forces $\|D\|_\infty \le e$ and places all singular values of $B$ and $C$ in $[\sqrt{1-e^2}, 1]$.
+
+Let $P \in \R^{(2N+2)\times 2}$ embed the two impurity Majorana coordinates and set $T_t = P^T O^t P$. Because distinct ordered Majorana pairs are orthogonal in normalized trace, expanding $Z_0(t)$ yields $C(t) = \det T_t$. The infinite Ces\`aro average of $C(t)$ equals $\max_{\rm bases} V_Z$ (diagonalizing the Hermitian compression of $Z_0$ inside each equal-quasienergy block).
+
+At $e = 0$, every lead gate swaps the two Majorana planes via orthogonal transmissions whose product around the bath cycle has determinant $+1$ (each $4\times 4$ block swap has positive permutation sign, so the determinants of its two $2\times 2$ blocks multiply to $+1$). Parallel-transporting a real orthonormal frame around the bath cycle reduces every link to $I_2$ except a single return rotation by angle $\beta$. On sites $0,1$, $G_\theta$ is the real $4\times 4$ representation of the one-body exchange in Section~\ref{sec:fermionic}. Identifying $\R^2 \cong \C$ shows $T_t$ acts as multiplication by the phased-cycle one-body return amplitude, so $C(t) = \det T_t = |\langle e_0|U_*^t|e_0\rangle|^2$, proving the exact individual zero-cap assertion and~\eqref{eq:V_zero_closed}--\eqref{eq:du_gap_N2}.
+
+For $e > 0$, diagonalize $O$ over $\C$; in each eigenspace with projection $E_\lambda$, pick an orthonormal basis diagonalizing $E_\lambda P P^T E_\lambda$, and write $w_i = \|P^T u_i\|^2$ (the nonzero values match the nonzero eigenvalues of $M_\lambda = P^T E_\lambda P$). Since $\det T_t \le \frac{1}{2}\|T_t\|_{\rm F}^2$, expanding $T_t = \sum_\lambda \lambda^t M_\lambda$ and taking the Ces\`aro average yields
+\begin{equation}\label{eq:maj_var_bound}
+\max_{\rm bases} V_Z \le \tfrac{1}{2}\sum_\lambda \Tr(M_\lambda^2) = \tfrac{1}{2}\sum_i w_i^2,
+\qquad \tfrac{1}{2}\sum_i w_i = 1.
+\end{equation}
+Form the $2(n+1)$-column block array $[P, (OP-cP)/s, \ldots, (O^n P - c O^{n-1}P)/s]$ ($1 \le n \le N$). Its Gram matrix has trace $2(n+1)$ (since $T_1 = c I_2$) and negative log determinant at most $2\sum_{j=1}^{n-1}(n-j)d_e$ (reordering into alternating Laurent blocks and multiplying the outermost $2\times 2$ transmission determinants $\ge s^2(1-e^2)^{k-1}$). Hence~\eqref{eq:h_sum}--\eqref{eq:heavy_mass} and the dyadic summation hold with weight $1/2$ per row index (total mass $N+1$ across $2(N+1)$ rows). Replacing each lead gate by its zero-diagonal orthogonal polar factor gives an $\SO(2N+2)$ phased-cycle period $O_*$ with $\|O - O_*\|_\infty \le 4e$ (the relative matrix has distance $<2$ from $I_4$ and hence determinant $+1$). Telescoping yields $\tfrac{1}{2}\Tr[P^T f_N(O)P] \le \langle e_0, f_N(U_*) e_0\rangle + 8ce/[(1-c)^2 N]$, proving~\eqref{eq:part_bound} for $\calG_N(c,e)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_longitudinal_obstruction_and_du_opt.pdf}
+\caption{Exact dual-unitary phase law and $O(N^{-2})$ longitudinal gap (Theorems~\ref{thm:free} and~\ref{thm:pairing}). (a)~Free/Gaussian exact DU longitudinal variance $V_Z$ versus bath cycle phase $\beta/\pi$ at $c=0.92$ for $L=8,12,18$: closed formula~\eqref{eq:resolvent_cycle} (curves) matches direct diagonalization (markers) to $<1.5\times 10^{-14}$ across $726$ checks, peaking at $\beta=\pi$ and minimizing at $\beta=0$. (b)~Scaled gap $[(1+NR(c^2))^{-1} - \calV_N(c,0)] / [2c^2/((1-c^2)^2 N^2)]$ certified in $50$-digit ARB arithmetic converging cleanly to $1$ (plotted through $N=1024$; the ARB computation extends to $N=4096$, reaching $0.9990, 0.9982, 0.9955$).}
+\label{fig:longdu}
+\end{figure}
+
+\section{Sharp logarithmic enhancement via Rudin--Shapiro resonances}\label{sec:rs}
+
+Set $\Lambda(e) = e^2 \log(1/e)$. We now prove that the logarithmic factor in Theorem~\ref{thm:free} and Theorem~\ref{thm:pairing} is sharp and is attained across every length and every eigenbasis by a single infinite number-conserving lead.
+
+\begin{theorem}[Sharp Gaussian variance order]\label{thm:rs}
+Fix $0 \le c < 1$. There exist positive constants $a_c, C_c, e_c$ such that for all $0 < e < e_c$ and all $N \ge 2$,
+\begin{equation}\label{eq:sharp_log}
+a_c\big(N^{-1} + \Lambda(e)\big) \le \calV_N(c,e) \le \calG_N(c,e) \le C_c\big(N^{-1} + \Lambda(e)\big).
+\end{equation}
+For each cap $0 < e < e_c$, there is one infinite number-conserving lead profile whose truncation at every length $N \ge 2$ attains the lower bound in the occupation basis and satisfies, uniformly for $N \ge e^{-3/2}$,
+\begin{equation}\label{eq:rs_background}
+V_Z \ge \frac{Q}{N} - O_c\!\left(\frac{e}{N} + N^{-2}\right) + a_c \Lambda(e).
+\end{equation}
+Consequently, along any joint limit $N \to \infty$, $e \downarrow 0$, both $\calV_N(c,e)$ and $\calG_N(c,e)$ are asymptotic to $Q/N$ if and only if $N \Lambda(e) \to 0$. The same conclusions hold for $\sup_{\rm leads}\min_{\rm bases} V_Z$ in both classes.
+\end{theorem}
+
+\begin{proof}
+The upper bound in~\eqref{eq:sharp_log} follows from~\eqref{eq:part_bound} via $2e/\sqrt{N} \le e^2 + 1/N$. For the lower bound, work in the reflection frame of Section~\ref{sec:transverse} with complex one-body gates $\Theta(\alpha_j) = \left(\begin{smallmatrix}\overline{\alpha_j} & \rho_j \\ \rho_j & -\alpha_j\end{smallmatrix}\right)$ ($\rho_j = \sqrt{1-|\alpha_j|^2}$, $\alpha_0 = c$) and period $U = L_{\rm ev} M_{\rm od}$ (absorbing site-$1$ phases into bond $1$ recovers bare $G_\theta$ with identical weights and caps).
+
+\textbf{Transfer recursion and Rudin--Shapiro gate design.} For $|z|=1$, solve $y = M_{\rm od} x$ and $L_{\rm ev} y = z x$ from the left starting at $x_0 = y_0 = 1$ (omitting the last unpaired boundary equation at site $N$). Defining $(f_j, g_j) = z^{j/2}(x_j, y_j)$ for $j$ even and $z^{(j-1)/2}(y_j, z x_j)$ for $j$ odd yields the $2\times 2$ transfer recursion
+\begin{equation}\label{eq:transfer_T}
+\binom{f_{j+1}}{g_{j+1}} = T_j(z)\binom{f_j}{g_j},\qquad
+T_j(z) = \rho_j^{-1}\begin{pmatrix} z & -\overline{\alpha_j} \\ -\alpha_j z & 1 \end{pmatrix}.
+\end{equation}
+Induction gives $f_j = z^j \overline{g_j}$ and $g_j \neq 0$ ($|\det T_j| = 1$), so $|x_j| = |y_j| = |g_j|$. Putting $p_j(z) = g_j/\overline{g_j}$ gives
+\begin{equation}\label{eq:g_ratio}
+g_1 = \frac{1-cz}{s},\qquad
+\frac{g_{j+1}}{g_j} = \frac{1 - \alpha_j z^{j+1}/p_j(z)}{\rho_j}.
+\end{equation}
+Take dyadic-squared group sizes $m = 4^k \le e^{-1/8}$ ($k = 0,1,\ldots$), set $D_* = \sum_m m \le 2 e^{-1/8}$, and allocate consecutive disjoint blocks of the $D_*$-th roots of unity $z_l = e^{2\pi i l/D_*}$ to the groups. Within each group of size $m = 4^k$, let $\sigma_l \in \{-1,+1\}$ be the coefficients of the Rudin--Shapiro polynomial $P_{2k}$ defined recursively from $P_0 = Q_0 = 1$ by $P_{r+1}(u) = P_r(u) + u^{2^r}Q_r(u)$ and $Q_{r+1}(u) = P_r(u) - u^{2^r}Q_r(u)$ (flipping the group sign if needed so at least $m/2$ signs are $+1$). By the classical parallelogram identity $|P_{r+1}(u)|^2 + |Q_{r+1}(u)|^2 = 2(|P_r(u)|^2 + |Q_r(u)|^2)$ on $|u|=1$ (Balister~\cite[Proposition~4(a)]{Bal19}), $|P_{2k}(u)| \le \sqrt{2m}$ everywhere on the unit circle. Set $A = 10$, $B = 128$, $t_m = \lceil B\sqrt{m}/e\rceil$, $T = t_1$, and define recursively at bond $j \ge 1$
+\begin{equation}\label{eq:alpha_def}
+\alpha_j = \frac{A}{j}\sum_{m :\, t_m \le j}\;\sum_{l \in \text{group } m} \sigma_l z_l^{-(j+1)} p_j(z_l).
+\end{equation}
+Only previously defined gates enter $p_j$. The crude bound $|\alpha_j| \le A D_*/j$ for $j \ge T$ ($0$ for $j < T$) satisfies $|\alpha_j| < 1/2$ for small $e$, keeping~\eqref{eq:g_ratio} well defined.
+
+\textbf{Uniform phase control, cap verification, and localization.} Summing $\log(g_{j+1}(z_l)/g_j(z_l))$ via~\eqref{eq:g_ratio} gives, uniformly for all $n \ge 1$ and all $l$ in group $m$,
+\begin{equation}\label{eq:log_g_sum}
+\sum_{j=1}^{n-1}\log\!\frac{g_{j+1}(z_l)}{g_j(z_l)}
+= -A\sigma_l \sum_{t_m \le j < n}\frac{1}{j} + O\!\left(\frac{D_*^3}{T}\right).
+\end{equation}
+Indeed, quadratic and higher terms (including $-\log\rho_j$) contribute at most $C\sum_{j\ge T}|\alpha_j|^2 \le C D_*^2/T$, the diagonal linear term is displayed, and for each $h \neq l$ the oscillatory factor $(z_l/z_h)^{j+1}$ has partial sums bounded by $C D_*$ while its slow coefficient $b_j = j^{-1}p_j(z_h)/p_j(z_l)$ satisfies $|b_{j+1}-b_j| \le C D_*/j^2$ (since $|p_{j+1}-p_j| \le 4|\alpha_j|$); summation by parts bounds each cross term by $C D_*^2/T$, and summing over $h \neq l$ yields~\eqref{eq:log_g_sum}. Taking imaginary parts gives $|p_n(z_l) - p_1(z_l)| \le C D_*^3/T$, so replacing $p_j(z_l)$ by $p_1(z_l) = (1-cz_l)\sum_{r\ge 0} c^r z_l^{-r}$ (whose Laurent coefficients have $\ell^1$ sum $1+2c < 3$) in~\eqref{eq:alpha_def} costs $O(D_*^4/T) = o(1)$. On each active group $m \le m_*$, each Laurent monomial evaluates $P_{2k}$ at a point on the unit circle, bounding the sum in~\eqref{eq:alpha_def} by $3\sqrt{2}\sum_{m \le m_*}\sqrt{m} + o(1) \le 6\sqrt{2 m_*} + o(1)$. Since $j \ge B\sqrt{m_*}/e$ and $6\sqrt{2}A < B$, we obtain $|\alpha_j| \le e$ at every bond. For every positive sign $\sigma_l = +1$ in group $m$ ($t = t_m$), taking real parts of~\eqref{eq:log_g_sum} yields
+\begin{equation}\label{eq:g_decay}
+|g_n(z_l)| \asymp_c \min\!\big\{1,\, (t/n)^A\big\} \qquad (n \ge 1),
+\end{equation}
+giving truncated squared norm $\|x\|^2 \le C_c t$ and uniform growth ratio $|g_b|/|g_a| \le C_c$ for $0 \le a \le b$.
+
+\textbf{Spectral disk mass and rank-two splitting cap.} Fix a positive target $z = z_l$ and $N \ge e^{-3/2}$, and let $E$ be the spectral projection of the finite period $U$ onto the disk $|\lambda - z| \le N^{-2}$. The truncated solution $x$ obeys $\|(U - z)x\| \le 2|g_N|$ (missing only the boundary equation $y_N = z x_N$ for even $N$ or $y_N = x_N$ for odd $N$), so
+\begin{equation}\label{eq:spec_proj}
+\|(1-E)x\| \le 2 N^2 |g_N| \le C_c N^2 (t/N)^{10} = o(1)
+\end{equation}
+uniformly (as $t \le 129 e^{-17/16}$ gives $e^{12 - 170/16} = o(1)$). Since $x_0 = 1$ and $\|x\|^2 \le C_c t$, testing $Ex$ against $e_0$ gives $\|E e_0\|^2 \ge (4 C_c t)^{-1}$.
+
+We claim $\rank E \le 2$. At each bond $j$, pick a unitary $2\times 2$ frame whose first column is $(f_j, g_j)^T/(\sqrt{2}|g_j|)$. In these frames, $T_j(z)$ becomes upper triangular with diagonal entries $d_j = |g_{j+1}|/|g_j|$ and $k_j$ ($|k_j| = 1/d_j$), and upper-right entry $h_j$ obeying $|h_j| \le C_c |\alpha_j|$ (from $\|T_j^\dagger T_j - I\| \le C_c|\alpha_j|$). For any vector $X \in \operatorname{ran} E$ with $Y = M_{\rm od} X$ and $r = L_{\rm ev} Y - z X$ ($\|r\| \le N^{-2}\|X\|$), the moving-frame coordinates $(u_j, v_j)$ satisfy $u_{j+1} = d_j u_j + h_j v_j + R_j$ and $v_{j+1} = k_j v_j + S_j$ with $\sum_{j<N}(|R_j|+|S_j|) \le C_c\sqrt{N}\|r\|$. If $\rank E \ge 3$, some unit vector $X \in \operatorname{ran} E$ satisfies the two complex linear boundary conditions $u_0 = 0$ and $v_N = 0$. Solving backwards for $v$ using $\prod |k_j|^{-1} \le C_c$ from~\eqref{eq:g_decay} gives $\max_j |v_j| \le C_c\sqrt{N}\|r\|$; solving forwards for $u$ using $\prod d_j \le C_c$ then gives
+\[
+1 = \|X\| \le C_c N\left(1 + \sum_{j<N}|\alpha_j|\right)\|r\|
+\le \frac{C_c(1 + D_*\log(2N))}{N} = o(1),
+\]
+a contradiction (since $D_* \le 2 N^{1/12}$). Thus $\rank E \le 2$, so at least one eigenvalue in the disk has weight $\ge \gamma_c / t_m$. For small $e$, the disks are disjoint (root spacing $\ge 4/D_*$), and each of the $1 + \lfloor\log(1/e)/(8\log 4)\rfloor$ groups contributes squared weight at least $(m/2)(\gamma_c/t_m)^2 \ge \gamma_c^2 e^2/(2\cdot 129^2)$, summing to $\Omega_c(\Lambda(e))$. Combining with $(N+1)^{-1}$ proves~\eqref{eq:sharp_log}.
+
+\textbf{Leading background and crossover.} Completing the square with $g(\lambda)$ from~\eqref{eq:g_K_Q} gives
+\begin{equation}\label{eq:complete_sq}
+\sum_i w_i^2 = \frac{2}{N}\langle e_0, g(U) e_0\rangle - \frac{1}{N^2}\Tr[g(U)^2]
++ \sum_i \big(w_i - g(\lambda_i)/N\big)^2.
+\end{equation}
+Comparing $U$ with the phased SWAP cycle $U_*$ ($\|U - U_*\| \le 4e$) and using the summable Fourier moments of $g$ and $g^2$ gives $\langle e_0, g(U)e_0\rangle = Q + O_c(e + 1/N)$ and $\Tr[g(U)^2] = N Q + O_c(1 + Ne)$ (the rank-two change from $G_\theta$ to full exchange changes each power's unnormalized trace by $O(1)$). For $N \ge e^{-3/2}$, $K/N = o(1/t_m)$, so the selected disk weights still contribute at least a quarter of their squared sum to the final sum in~\eqref{eq:complete_sq}, proving~\eqref{eq:rs_background}. For the reverse ("if") direction at any $N \ge 2$ (including $N < e^{-3/2}$), we have $\calV_N(c,e) \ge \calV_N(c,0) = Q/N - O_c(N^{-2})$ by~\eqref{eq:du_gap_N2} since exact DU leads obey $\delta_j = 0 \le e$, while~\eqref{eq:part_bound} bounds $\calG_N(c,e)$ above by $Q/N + O_c(e/N + e/\sqrt{N} + \Lambda(e)) = (Q/N)(1 + o(1))$ whenever $N\Lambda(e) \to 0$ (as $e\sqrt{N} \le \sqrt{N\Lambda(e)}$ for small $e$). Thus $\calV_N(c,e)/(Q/N) \to 1$ and $\calG_N(c,e)/(Q/N) \to 1$ if and only if $N\Lambda(e) \to 0$. Applying an arbitrarily small generic common bath phase as in Corollary~\ref{cor:allbasis} forces scalar compression of $Z_0$ in every eigenspace without changing caps and with continuous variance by simplicity of the one-body spectrum, establishing the $\sup_{\rm leads}\min_{\rm bases}$ assertion.
+\end{proof}
+
+\begin{corollary}[One infinite profile for all bases and all lengths]\label{cor:singleprof}
+For fixed $0 \le c < 1$ and each sufficiently small $e > 0$, there exists a single infinite number-conserving lead such that every orthonormal Floquet eigenbasis at every truncation $N \ge 2$ obeys the lower bound in~\eqref{eq:sharp_log} and, for $N \ge e^{-3/2}$, \eqref{eq:rs_background}.
+\end{corollary}
+
+\begin{proof}
+At each bond $j \ge 1$, allow perturbed gates $\Theta(\beta_j a_j)\diag(a_j, b_j)$ with $|a_j| = |b_j| = 1$ and $|\beta_j - \alpha_j|, |a_j - 1|, |b_j - 1| < \varepsilon_j = e^2 2^{-j}$, where $\alpha_j$ is evaluated by~\eqref{eq:alpha_def} using the actual preceding transfer phases $p_j(z) = z^j g_j/f_j$. Because $|a_j| = |b_j| = 1$, each gate is unitary and its transfer matrix becomes $\diag(b_j^{-1}, a_j)T_j(z;\beta_j)$, preserving $|f_j| = |g_j| \neq 0$; the cumulative perturbations add $O(\sum \varepsilon_j) = O(e^2)$ to~\eqref{eq:log_g_sum}, leaving the strict margin $6\sqrt{2}A/B < 1$, the cap $|\beta_j| \le e$, \eqref{eq:g_decay}, and the rank-two argument uniformly intact for every admissible prefix. For each $N \ge 2$, the admissible prefixes form a nonempty connected open set in real parameter space $(\RePart\beta_j, \operatorname{Im}\beta_j, \arg a_j, \arg b_j)$; because the characteristic polynomial coefficients of $F_N$ and its discriminant/subresultant minors depend real-analytically on these parameters, the locus where the count of distinct many-body eigenvalues of $F_N$ achieves its maximum is open and dense in the admissible set. Multiplying a prefix by a small common bath input phase $u = e^{i\varphi}$ placed only on the input leg of the first gate meeting each bath spin multiplies every odd gate $W_{2m-1, 2m}$ on the right by $\diag(u,u)$—mapping $(\beta_j, a_j, b_j) \mapsto (\beta_j/u, a_j u, b_j u)$—and, when $N$ is odd, multiplies the site-$N$ input leg of the final even gate $W_{N-1, N}$ by $u$—mapping $(\beta_{N-1}, a_{N-1}, b_{N-1}) \mapsto (\beta_{N-1}, a_{N-1}, b_{N-1} u)$—preserving $|a_j|=|b_j|=1$ and shifting the prefix continuously inside that maximal-count neighborhood, hence forcing scalar compression of $Z_0$ throughout the neighborhood by Corollary~\ref{cor:allbasis}. Starting at $N=2$, inductively nest closed products of parameter balls with nonempty interior inside each maximal-count neighborhood; selecting a point in the nested intersection at each bond produces a single infinite profile with scalar $Z_0$-compression at every $N \ge 2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_rudin_shapiro_resonances.pdf}
+\caption{Finite-size illustrations of the multi-frequency Rudin--Shapiro resonance mechanism (Theorem~\ref{thm:rs}). (a)~Transfer illustration~\eqref{eq:alpha_def} with $c=0.35$, $A=10$, four groups $m \in \{1, 4, 16, 64\}$, $T=256$, $t_m = 256\sqrt{m}$, and $N = 65{,}536$ ($\max|\alpha_j| = 0.1068$, outside the asymptotic $m \le e^{-1/8}$ threshold of Theorem~\ref{thm:rs}): median normalized modulus $|g_j|/|g_1|$ on positive signs (min--max shaded) showing $(t_m/j)^{10}$ decay after each activation $t_m$. (b)~Short-chain finite-size control illustration ($c=0.65$, $L=8,\ldots,18$, groups $m \in \{1,4\}$ on the $5$th roots of unity, $A=0.8$, activation bonds $t_1=2, t_4=4$, $\max|\alpha_j| \le 0.518$): exact occupation variance $V_Z$ for the coherent profile, a phase-scrambled control with identical bond norms $\delta_j$, and an exact DU lead ($e=0$).}
+\label{fig:rs}
+\end{figure}
+
+\section{Fixed polarization thresholds have a different scale}\label{sec:threshold}
+
+Whereas the Gaussian longitudinal variance has the logarithmic enhancement $N^{-1} + e^2\log(1/e)$, the exponential decay rate of the full-spectrum count at any fixed polarization threshold $0 < m < 1$ carries no logarithm.
+
+\begin{theorem}[Optimal fixed-threshold tail scale]\label{thm:threshold}
+Fix $0 \le c < 1$ and $0 < m < 1$, and set $J_* = \min(N, e^{-2})$ (with $J_* = N$ at $e=0$). For all $N \ge 2$ and $0 \le e \le 1/2$, every Gaussian lead with $\delta_j \le e$, every Floquet eigenbasis, and both signs satisfy
+\begin{equation}\label{eq:thresh_upper}
+\Prob(\pm z_j \ge m) \le C_{c,m}\exp(-a_{c,m} J_*).
+\end{equation}
+Conversely, at each $N \ge 2$ and $0 \le e \le 1/2$, there exists a number-conserving lead with $\delta_j \le e$ for which every Floquet eigenbasis satisfies both reverse bounds
+\begin{equation}\label{eq:thresh_lower}
+\Prob(\pm z_j \ge m) \ge \exp(-B_{c,m} J_*),
+\end{equation}
+with finite positive constants $a_{c,m}, B_{c,m}, C_{c,m}$ depending only on $c$ and $m$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Upper bound.} Let $\calA(D) = -\frac{i}{2}\sum_{a,b} D_{ab}\gamma_a\gamma_b$ denote the quadratic Majorana observable associated with a real skew-symmetric matrix $D$. For $Z_0$, $D_0 = P J_2 P^T$ with $J_2 = \left(\begin{smallmatrix}0 & 1 \\ -1 & 0\end{smallmatrix}\right)$. Time-averaging forward conjugates gives the compressed observable $\calA(D)$ with $D = \sum_\lambda E_\lambda P J_2 P^T E_\lambda$ (real by conjugate pairing), where each block $B J_2 B^\dagger$ ($B = E_\lambda P$) has operator norm $\le \|M_\lambda\|_\infty$ and trace norm $\le \Tr M_\lambda$. For $1 \le n \le N$, split $D = D_h + D_s$ by placing all blocks with $\|M_\lambda\|_\infty \ge 2K/n$ into $D_h$ (keeping conjugate pairs together). Since each block has rank at most $2$, the half-weight version of~\eqref{eq:heavy_mass} gives
+\[
+\tfrac{1}{2}\|D_h\|_1 \le \sum_{w_i \ge 2K/n} w_i \le \frac{K n d_e}{b},\qquad
+\tfrac{1}{2}\|D_s\|_1 \le 1,\qquad \|D_s\|_\infty \le \frac{2K}{n}.
+\]
+Block-diagonalizing any real skew matrix $D$ in an orthogonal Majorana basis pairs nonzero singular values into commuting Hermitian involutions with coefficients $r_i \ge 0$ satisfying $\sum r_i = \frac{1}{2}\|D\|_1$ and joint uniform signs under normalized trace. Thus $\|\calA(D_h)\|_\infty \le K n d_e/b$, while for $\calA(D_s)$ we have $\sum r_i^2 \le 2K/n$ and hence $D^{-1}\Tr[e^{u \calA(D_s)}] \le \exp(u^2 K/n)$ by $\log\cosh x \le x^2/2$. By convex averaging, eigenbasis diagonals of $\calA(D)$ (which equal $z_j$) inherit the same moment bound. Choosing $n = \lfloor b m J_* / (4K)\rfloor$ (using $d_e \le 2e^2$ on $e \le 1/2$) makes $\|\calA(D_h)\|_\infty \le m/2$; optimizing Markov's inequality at $|u| = m n/(4K)$ gives $\Prob(\pm z_j \ge m) \le \exp[-m^2 n/(16K)]$, proving~\eqref{eq:thresh_upper}.
+
+\textbf{Lower bound via random-phase wall average.} Take the transfer circuit~\eqref{eq:transfer_T} with $\alpha_0 = c$, independent random reflections $\alpha_j$ uniform on the circle of radius $e > 0$ ($1 \le j < N$), and an independent uniform terminal phase $\zeta$ on the unpaired last site (absorbed into the last bond without changing $\delta_j = e$). Put $q_j = z f_j / g_j$ at $z = e^{i\theta}$, so $q_0 = z$ and $q_{j+1} = z(q_j - \overline{\alpha_j})/(1 - \alpha_j q_j)$. The eigenvalue equation at the right wall is $q_N(e^{i\theta}) = \zeta$. Differentiating a continuous branch of $\arg q_j(e^{i\theta})$ with respect to $\theta$ gives $d_0' = 1$ and $d_{j+1}' = 1 + [(1-|\alpha_j|^2)/|1-\alpha_j q_j|^2] d_j'$, so by induction and~\eqref{eq:g_ratio}, $d_N'(\theta) = S_N(\theta)/|g_N(e^{i\theta})|^2$ where $S_N = \sum_{j=0}^N |g_j|^2$. Since each eigenvalue has weight $w_i = 1/S_N$, averaging over $\zeta$ and changing variables via $d_N' > 0$ yields the exact identity
+\begin{equation}\label{eq:wall_integral}
+\E_\zeta\sum_i \sqrt{w_i} = \int_0^{2\pi} \frac{\sqrt{S_N(\theta)}}{|g_N(e^{i\theta})|^2}\,\frac{d\theta}{2\pi}.
+\end{equation}
+At fixed $\theta$, the step ratios $R_j = |g_{j+1}/g_j|$ ($j \ge 1$) are independent copies of $R = |1 - e e^{i\psi}|/\sqrt{1-e^2}$ ($\psi$ uniform). Tilting each independent step by the probability density $R^{-2}$ (cf.\ Killip and Stoiciu~\cite[Lemmas~5.2--5.3]{KS06}; Chhaibi and Najnudel~\cite[p.~24]{ChhaibiNajnudel19}) converts the lead-phase expectation of~\eqref{eq:wall_integral} into $\int_0^{2\pi} |g_1|^{-2}\,\E_*[\sqrt{S_N}]\,\frac{d\theta}{2\pi}$, where under $\E_*$ we have $\E_*[R^2] = 1$ and
+\[
+1 - \E_*[R] = 1 - \E[R^{-1}] = \tfrac{1}{2}\E[(1 - R^{-1})^2] \ge \frac{e^2}{8},
+\]
+because $e = \E[(R^{-2}-1)\cos\psi] \le 2\sqrt{\E[(1-R^{-1})^2]}$ (as $\E[(1+R^{-1})^2] \le 4$). Partition $\{1,\ldots,N\}$ into blocks of length $H_0 = \lceil e^{-2}\rceil$. Conditional on the starting amplitude of block $k \ge 0$, independence and $\E_*[R^2]=1$ bound the block's expected squared sum by $H_0$ times the starting square, hence its expected root by $\sqrt{H_0}$ times the expected starting modulus $\le |g_1|\exp(-k H_0 e^2/8)$. Summing over blocks gives $\E_*[\sqrt{S_N}] \le 1 + \sqrt{H_0}|g_1|/(1-e^{-1/8})$, hence
+\begin{equation}\label{eq:sqrt_w_bound}
+\E\sum_i \sqrt{w_i} \le \frac{C_c}{e}.
+\end{equation}
+Select a deterministic circuit satisfying $\sum_i \sqrt{w_i} \le 2C_c/e$. For $\delta > 0$, the total weight carried by modes with $w_i < \delta e^2$ is at most $\sqrt{\delta e^2}\sum_i \sqrt{w_i} \le 2C_c\sqrt{\delta}$. Pick $\delta$ so that $2C_c\sqrt{\delta} < (1-m)/4$. At most $k \le \min(N+1, (\delta e^2)^{-1})$ heavy modes remain, carrying weight $> (1+m)/2$. Fixing those $k$ occupation signs to $+1$ (or $-1$) forces $\pm z_j > m$ regardless of all other signs, yielding $\Prob(\pm z_j > m) \ge 2^{-k} \ge \exp(-B_{c,m} J_*)$ in the occupation basis. Adding a sufficiently small generic common bath phase as in Corollary~\ref{cor:allbasis} preserves the strict margin and enforces scalar $Z_0$-compression, extending~\eqref{eq:thresh_lower} to every eigenbasis (at $e=0$, all $N+1$ signs give $2^{-(N+1)}$ directly).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_fixed_threshold_wall_average.pdf}
+\caption{Fixed-threshold random-phase wall average (Theorem~\ref{thm:threshold}). (a)~Terminal-phase average $\E_\zeta\sum_i \sqrt{w_i}$ at $c=0.35$, $e \in \{0.125, 0.25, 0.375\}$, $L=8,\ldots,18$: $512$-point direct diagonalization (markers) agrees with the $65{,}536$-point transfer integral~\eqref{eq:wall_integral} (curves) to machine precision. (b)~Tilted large-length estimates $e\,\E\sum_i \sqrt{w_i}$ versus $e^2 N$ up to $N=4096$ ($4096$ trajectories with $2\sigma$ shading), displaying uniform $O(1/e)$ saturation on the $J_* = \min(N, e^{-2})$ scale.}
+\label{fig:wall}
+\end{figure}
+
+\section{Superconducting-qubit experimental protocols}\label{sec:protocol}
+
+The phase switch (Proposition~\ref{prop:switch}), finite-time witness~\eqref{eq:witness}, reflection-mode persistence (Theorem~\ref{thm:transverse}), and coherent-versus-scrambled comparison (Theorem~\ref{thm:rs}) admit direct implementation on a linear chain of $L = 8,\ldots,18$ tunably coupled superconducting qubits. In the two-qubit gate family $\mathrm{fSim}(\theta, \varphi)$ with single-excitation off-diagonal $-i\sin\theta$ and double-excitation phase $e^{-i\varphi}$, the impurity gate is $\mathrm{fSim}(\theta, 0)$, while each fermionic SWAP bath gate compiles as $\mathrm{fSim}(\pi/2, 0)$ followed by $\diag(1, i)$ on both outputs (multiplying transferred excitations by $i$ and $|11\rangle$ by $-1$), with single-qubit $Z$ phases tracked in software frames.
+
+For realistic hardware calibration scales, Foxen et al.~\cite[Fig.~4]{Foxen20} benchmarked $525$ distinct $\mathrm{fSim}(\theta,\varphi)$ gates of duration $28\;\mathrm{ns}$ on gmon qubits, reporting a purity-limited average two-qubit Pauli error of $3.83 \times 10^{-3}$ per gate (with $1.2\times 10^{-3}$ for the iSWAP-like family and $1.9\times 10^{-3}$ for CPHASE, after subtracting a conservative $7.5\times 10^{-4}$ single-qubit Pauli error). At $28\;\mathrm{ns}$ per parallel entangling layer, $t = L$ periods require $2L$ layers ($0.672\;\mu\mathrm{s}$ at $L=12$ and $1.008\;\mu\mathrm{s}$ at $L=18$, excluding reset and readout). To estimate statistical margins under an illustrative global-replacement fault model (symmetric readout flip $r = 0.015$ and per-entangler depolarization $p = 3.83\times 10^{-3}$, without claiming that measured Pauli errors form a global replacement channel), raw means attenuate as $\mu = (1-2r)(1-p)^{g_{\rm tot}} C$ with shot standard error $\sqrt{(1-\mu^2)/M_{\rm shots}}$.
+
+\begin{enumerate}
+\item \textbf{Randomized return-trace scan (Proposition~\ref{prop:switch}).} Initialize independent fair computational bits on all $L$ sites (recording the initial sign $s_0$ of $Z_0$), evolve for $t$ periods at $c = \sqrt{L/(L+2)}$ and interleaved $\beta \in \{0, \pi\}$, and perform $16{,}000$ randomized $Z_0$ shots (plus $2{,}000$ each of $X_0, Y_0$ zero-mean controls). Averaging $s_0 y$ directly estimates $C_\beta(t)$. At $L=12$ ($c = \sqrt{6/7}$), ideal contrasts $\Delta_{12} = 0.227$ attenuate to raw contrast $0.133 \pm 0.011$ (over $12\sigma$ at $16{,}000$ shots; Figure~\ref{fig:switch}(a)), while $t=11$ provides a built-in zero-contrast drift control. With preselected nominal weights in~\eqref{eq:witness}, the $t=11$ ideal ceiling is $13/24$.
+\item \textbf{Paired eigenstate-variance measurement (Theorems~\ref{thm:crossover} and~\ref{thm:rs}).} For any calibrated one-body unitary $U$ with eigenvector matrix $Q$, Givens elimination from bottom to top compiles the number-preserving lift of $Q$ into at most $L(L-1)/2$ adjacent two-qubit entanglers ($66$ at $L=12$). Drawing a random occupation bitstring and preparing two independent copies per string estimates $V_{\max} = \E[z_j^2]$ directly via the product of randomized $Z_0$ readouts. At $L=12, c=0.99$, the ideal variances are $0.482$ ($\beta=0$) and $0.899$ ($\beta=\pi$), giving raw $66$-gate means $0.273$ and $0.510$; for the short-chain coherent-versus-scrambled illustration of Figure~\ref{fig:rs}(b) (groups $m\in\{1,4\}$ on the $5$th roots, $A=0.8$, $t_1=2, t_4=4$, $c=0.65$), the ideal coherent versus phase-scrambled variances at $L=12$ are $0.3922$ versus $0.2135$, separated by $>7\sigma$ at $10{,}000$ pairs.
+\item \textbf{Linear-depth stationary-mixture test (Theorem~\ref{thm:transverse}).} In the zero-phase reflection frame, initializing spin $0$ in $|X_0 = s\rangle$ ($s = \pm 1$) and bath spins in random computational bits, then applying $N$ sequential adjacent real rotations on bonds $0,1,\ldots,N-1$ mapping $e_0$ to the localized vector $v$ of~\eqref{eq:refl_mode}, prepares the exact stationary mixture $(I + s\Gamma_v)/2^L$ in only $N$ entanglers ($476\;\mathrm{ns}$ at $L=18$), whose randomized signed $X_0$ readout equals $\sqrt{w}$ invariant under additional Floquet periods.
+\end{enumerate}
+
+\section{Independent numerical checks and finite-size illustrations}\label{sec:numerics}
+
+Finite-size identities, closed-form constants, and sample finite-length numerical instances illustrating Theorems~\ref{thm:entropy}--\ref{thm:threshold} and Proposition~\ref{prop:switch} were independently checked by the self-contained script \texttt{code/verify\_and\_plot.py}, combining $50$-digit \texttt{python-flint} ARB ball arithmetic (for $k(4)$, the Eq.~\eqref{eq:du_gap_N2} gap ratios, and $K(2)$) with double-precision one-body diagonalizations, complete $2^L$-state occupation enumerations, and full spin-space complex Schur decompositions. Table~\ref{tab:checks} summarizes these numerical checks and illustrations, and machine-readable outputs are archived in \texttt{data/verification\_summary.json}.
+
+\begin{table}[t]
+\centering
+\caption{Summary of independent ARB constant certifications, exact finite-size checks, and numerical illustrations (\texttt{code/verify\_and\_plot.py}).}
+\label{tab:checks}
+\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Target & Certified or numerical outcome \\
+\midrule
+ARB constant $k(4)$ (Theorem~\ref{thm:prefix}) & $0.28279749383106249725976188574\ldots$ ($\pm 5.6\times 10^{-51}$) \\
+ARB Eq.~\eqref{eq:du_gap_N2} gap ratio at $N=4096$ (Theorem~\ref{thm:free}) & $0.998989$ ($c=0.40$), $0.998198$ ($c=0.65$), $0.995469$ ($c=0.85$) \\
+Large-deviation cumulant $K(2)$ (Theorem~\ref{thm:crossover}) & $1.07542580$; at $m=0.5$: $J(0.5)=0.141653 > I(0.5)=0.130812$ \\
+Fermionic spectrum \& tails ($L=8\ldots 18$, $8$ values of $c$) & Max root--eig discrepancy $1.67\times 10^{-14}$; max tail violation $5.4\times 10^{-20}$ \\
+Spin-space Schur dressed DU ($L=8,9,10$, $t \le N$) & Max $|C(t) - c^{2t}| = 8.88\times 10^{-16}$; $L=8$ prefix drift $3.11\times 10^{-15}$ \\
+DU ring exact reset $\Phi^b$ ($b=1,2$, Theorem~\ref{thm:ring}) & Max entry error $5.00\times 10^{-16}$ \\
+Reflection mode \& bare-frame $V_X$ (Theorem~\ref{thm:transverse}) & Max mode error $3.44\times 10^{-15}$; $L=8$ $V_X$ err $1.55\times 10^{-15}$; $d_1=0.058943 > d_2=0.050371$ \\
+Strict obstruction SVD relaxation ($288$ gates, Thm.~\ref{thm:longobst}) & Max relaxed overlap $0.911246 < 1$ \\
+Exact DU phase law ($726$ cases, Theorem~\ref{thm:free}) & Max discrepancy $1.47\times 10^{-14}$ \\
+Majorana $\SO(4)$ block log-det (Theorem~\ref{thm:pairing}) & Max violation $0.00\times 10^{0}$ ($L=8\ldots 14$, $e=0.16$) \\
+Rudin--Shapiro illustrations (Thm.~\ref{thm:rs}; $T=256$ transfer \& short $5$th-root control) & $T=256, N=65{,}536$: $\max|\alpha_j| = 0.10678$, $\max 2N^2|g_N| = 2.9\times 10^{-5}$, $T^2 B_m = [1.92, 0.61, 0.42, 0.18]$; short control ($A=0.8, t_1=2, t_4=4, L=12$): $0.39223$ vs.\ $0.21347$ \\
+Wall-average integral~\eqref{eq:wall_integral} ($33$ cases, Thm.~\ref{thm:threshold}) & Max diag--integral error $1.95\times 10^{-14}$; tilted $N=4096$ saturates at $1.747\pm 0.034$ ($e=0.50$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+
+Three sharp questions remain open beyond the results established here:
+\begin{enumerate}
+\item \textbf{General interacting longitudinal scaling.} For fixed $0 < c < 1$ and small uniform bond cap $e > 0$ on arbitrary interacting qubit leads, Theorem~\ref{thm:transverse} provides an upper bound $V_Z = O_c(N^{-1} + e)$, Theorem~\ref{thm:longobst} rules out exact saturation, and Theorem~\ref{thm:rs} constructs a number-conserving lower bound of order $N^{-1} + e^2\log(1/e)$. Determining the exact scaling exponent of the unrestricted interacting longitudinal maximum between $e^2\log(1/e)$ and $e$—and whether conditional crossing phases away from ordinary SWAP strictly reduce the linear order—remains open.
+\item \textbf{Exact logarithmic constant and optimal entropy multiplier.} Theorem~\ref{thm:rs} determines the sharp order $e^2\log(1/e)$ for Gaussian leads, and Theorem~\ref{thm:prefix} with Theorem~\ref{thm:transverse} determines the optimal scaling $\min(N, 1/e)$ for the uniform stationary entropy coefficient, but the sharp prefactors in both laws remain undetermined.
+\item \textbf{Conserved-charge sectors and finite temperature.} All counts here use the infinite-temperature uniform measure on the full $D$-dimensional Hilbert space. Extending the stationary relative-entropy inequality to fixed magnetization sectors or canonical energy shells without losing the exact boundary-channel criterion is a natural next step.
+\end{enumerate}
+
+\clearpage
+\section*{Code and data availability}
+All live-verified citation metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the self-contained \texttt{python-flint} ARB and spin-space verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable verification outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/floquet-impurity-eth}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026, run on a remote research host) drafted the initial mathematical proofs and preliminary exploratory checks. A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 25--26 December 2026) re-verified all $19$ arXiv records and Crossref metadata via live API queries, downloaded and checked verbatim the primary superconducting-qubit benchmark article of Foxen and collaborators~\cite{Foxen20}, implemented and executed from scratch the self-contained \texttt{python-flint} ARB and spin-space Schur verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared and revised the LaTeX manuscript and linked notation table. Independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, high reasoning effort, 25--26 December 2026) reviewed the mathematical arguments, the style, and the figures. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{AFC25}
+G.~O.~Alves, F.~Fritzsch, and P.~W.~Claeys,
+\emph{Probes of Full Eigenstate Thermalization in Ergodicity-Breaking Quantum Circuits},
+Quantum \textbf{9} (2025), 1949, \texttt{arXiv:2504.08517}.
+
+\bibitem{Bal19}
+P.~Balister,
+\emph{Bounds on Rudin--Shapiro polynomials of arbitrary degree},
+preprint (2019), \texttt{arXiv:1909.08777}.
+
+\bibitem{BKP19}
+B.~Bertini, P.~Kos, and T.~Prosen,
+\emph{Exact Correlation Functions for Dual-Unitary Lattice Models in $1+1$ Dimensions},
+Phys.\ Rev.\ Lett.\ \textbf{123} (2019), 210601, \texttt{arXiv:1904.02140}.
+
+\bibitem{ChhaibiNajnudel19}
+R.~Chhaibi and J.~Najnudel,
+\emph{On the circle, Gaussian Multiplicative Chaos and Beta Ensembles match exactly},
+J.\ Eur.\ Math.\ Soc.\ (2025), doi:10.4171/JEMS/1700, \texttt{arXiv:1904.00578}.
+
+\bibitem{Foxen20}
+B.~Foxen et al.,
+\emph{Demonstrating a Continuous Set of Two-Qubit Gates for Near-Term Quantum Algorithms},
+Phys.\ Rev.\ Lett.\ \textbf{125} (2020), 120504, \texttt{arXiv:2001.08343}.
+
+\bibitem{FARC25}
+F.~Fritzsch, G.~O.~Alves, M.~A.~Rampp, and P.~W.~Claeys,
+\emph{Free Cumulants and Full Eigenstate Thermalization from Boundary Scrambling},
+PRX Quantum \textbf{7} (2026), 043003, \texttt{arXiv:2509.08060}.
+
+\bibitem{FKB24}
+F.~Fritzsch, M.~F.~I.~Kieler, and A.~B\"acker,
+\emph{Eigenstate Correlations in Dual-Unitary Quantum Circuits: Partial Spectral Form Factor},
+Quantum \textbf{9} (2025), 1709, \texttt{arXiv:2407.19929}.
+
+\bibitem{FP21a}
+F.~Fritzsch and T.~Prosen,
+\emph{Eigenstate thermalization in dual-unitary quantum circuits: Asymptotics of spectral functions},
+Phys.\ Rev.\ E \textbf{103} (2021), 062133, \texttt{arXiv:2103.11694}.
+
+\bibitem{FP21b}
+F.~Fritzsch and T.~Prosen,
+\emph{Boundary Chaos},
+Phys.\ Rev.\ E \textbf{106} (2022), 014210, \texttt{arXiv:2112.05093}.
+
+\bibitem{GR21}
+L.~Gao and C.~Rouz\'e,
+\emph{Complete entropic inequalities for quantum Markov chains},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), 183--238, doi:10.1007/s00205-022-01785-1, \texttt{arXiv:2102.04146}.
+
+\bibitem{JM08}
+R.~Jozsa and A.~Miyake,
+\emph{Matchgates and classical simulation of quantum circuits},
+Proc.\ R.\ Soc.\ A \textbf{464} (2008), 3089--3106, \texttt{arXiv:0804.4050}.
+
+\bibitem{KS06}
+R.~Killip and M.~Stoiciu,
+\emph{Eigenvalue Statistics for CMV Matrices: From Poisson to Clock via Circular Beta Ensembles},
+Duke Math.\ J.\ \textbf{146} (2009), 361--399, \texttt{arXiv:math-ph/0608002}.
+
+\bibitem{KPB21}
+P.~Kos, T.~Prosen, and B.~Bertini,
+\emph{Thermalisation Dynamics and Spectral Statistics of Extended Systems with Thermalising Boundaries},
+Phys.\ Rev.\ B \textbf{104} (2021), 214303, \texttt{arXiv:2108.07742}.
+
+\bibitem{LaR19}
+N.~LaRacuente,
+\emph{Quasi-factorization and Multiplicative Comparison of Subalgebra-Relative Entropy},
+J.\ Math.\ Phys.\ \textbf{63} (2022), 122203, \texttt{arXiv:1912.00983}.
+
+\bibitem{Logaric23}
+L.~Logari\'c, S.~Dooley, S.~Pappalardi, and J.~Goold,
+\emph{Quantum Many-Body Scars in Dual-Unitary Circuits},
+Phys.\ Rev.\ Lett.\ \textbf{132} (2024), 010401, \texttt{arXiv:2307.06755}.
+
+\bibitem{Lydzba24}
+P.~{\L}yd{\.z}ba, R.~\'Swi\c{e}tek, M.~Mierzejewski, M.~Rigol, and L.~Vidmar,
+\emph{Normal weak eigenstate thermalization},
+Phys.\ Rev.\ B \textbf{110} (2024), 104202, \texttt{arXiv:2404.02199}.
+
+\bibitem{Mori16}
+T.~Mori,
+\emph{Weak eigenstate thermalization with large deviation bound},
+preprint (2016), \texttt{arXiv:1609.09776}.
+
+\bibitem{PE24}
+K.~Ptaszy\'nski and M.~Esposito,
+\emph{Open-system eigenstate thermalization in a noninteracting integrable model},
+Phys.\ Rev.\ E \textbf{111} (2025), 014129, \texttt{arXiv:2404.11360}.
+
+\bibitem{Simon06}
+B.~Simon,
+\emph{CMV matrices: Five years after},
+J.\ Comput.\ Appl.\ Math.\ \textbf{208} (2007), 120--154, \texttt{arXiv:math/0603093}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of Notation}\label{sec:notation}
+
+Every recurring symbol and named convention used in the manuscript is listed below, with separate entries where the same letter denotes distinct objects across sections.
+
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$S$, $d$, $q$, $N$, $L$ & Impurity block, impurity dimension, lead site dimension, lead length, and total chain size $L=N+1$ & \hyperref[sec:geometry]{Sec.~\ref*{sec:geometry}} & \hyperref[eq:period]{Eq.~(\ref*{eq:period})} \\
+$D$, $\tau_r$ & Total Hilbert-space dimension $dq^N$ and maximally mixed state $I_r/r$ & \hyperref[sec:geometry]{Sec.~\ref*{sec:geometry}} & \hyperref[eq:period]{Eq.~(\ref*{eq:period})} \\
+$F$, $G$, $W$, $O$, $E$ & Floquet period $GW$, lead unitary $EO$, odd/even brickwork layers, and impurity gate $G$ & \hyperref[sec:geometry]{Sec.~\ref*{sec:geometry}} & \hyperref[eq:period]{Eq.~(\ref*{eq:period})} \\
+$\rho$, $\sigma$, $\eta$ & Stationary state, impurity marginal $\rho_S$, and pre-collision state $(W\rho W^\dagger)_{S,1}$ & \hyperref[sec:geometry]{Sec.~\ref*{sec:geometry}} & \hyperref[eq:phi_T]{Eq.~(\ref*{eq:phi_T})} \\
+$\Phi$, $T$ & Single-collision impurity channel $\Tr_1[G(\cdot\otimes\tau_q)G^\dagger]$ and light-cone step count $\lceil N/2\rceil$ & \hyperref[sec:geometry]{Sec.~\ref*{sec:geometry}} & \hyperref[eq:phi_T]{Eq.~(\ref*{eq:phi_T})} \\
+$S(x)$, $D(x\|y)$ & Von Neumann entropy $-\Tr(x\log x)$ and quantum relative entropy $\Tr[x(\log x - \log y)]$ in nats & \hyperref[sec:geometry]{Sec.~\ref*{sec:geometry}} & \hyperref[thm:entropy]{Thm.~\ref*{thm:entropy}} \\
+$\alpha$, $J$, $C_t$, $\calE_{C_t}$, $\rho_t$ & Heisenberg step $F^\dagger(\cdot)F$, lead pullback $W^\dagger(\cdot)W$, light-cone prefix, conditional expectation, and marginal $\rho_{C_t}$ & \hyperref[sec:geometry]{Sec.~\ref*{sec:geometry}} & \hyperref[eq:op_cancel]{Eq.~(\ref*{eq:op_cancel})} \\
+$g$ (spectral gap), $\mathcal{N}$ & Trace-norm spectral gap $\min\|(I-\Phi)X\|_1$ and $1/2$-separated net on the Hermitian unit ball & \hyperref[sec:criterion]{Sec.~\ref*{sec:criterion}} & \hyperref[eq:gap_g]{Eq.~(\ref*{eq:gap_g})} \\
+$G_\theta$, $Z$, $c$, $s$, $a$, $\kappa$ & Qubit exchange defect, Pauli-$Z$ matrix, $\cos\theta$, $\sin\theta$, $c^2$, and rate ratio $(1-a)/(1+a)$ & \hyperref[sec:exchange]{Sec.~\ref*{sec:exchange}} & \hyperref[eq:a_kappa_I]{Eq.~(\ref*{eq:a_kappa_I})} \\
+$I(m)$, $z_j$, $V$, $C(t)$ & Binary relative entropy, eigenbasis expectation $\langle j|Z_0|j\rangle$, variance, and autocorrelation & \hyperref[sec:exchange]{Sec.~\ref*{sec:exchange}} & \hyperref[eq:exch_bounds]{Eq.~(\ref*{eq:exch_bounds})} \\
+$h_N$, $w(\phi)$, $u$, $v_*$, $y_k$, $J(m)$ & Weak-coupling scale $N(1-c)$, one-body weights, impurity amplitude, $\sum w^2$, crossover roots, and large-deviation rate & \hyperref[sec:fermionic]{Sec.~\ref*{sec:fermionic}} & \hyperref[thm:crossover]{Thm.~\ref*{thm:crossover}} \\
+$\beta$, $\Delta_L$, $\tilde{y}_k$ & Site-$1$ phase twist, return contrast $C_\pi(L)-C_0(L)$, and $\beta=\pi$ crossover roots & \hyperref[sec:switch]{Sec.~\ref*{sec:switch}} & \hyperref[prop:switch]{Prop.~\ref*{prop:switch}} \\
+$b$, $p$, $T_2$, $n$, $G_*$ & Ring block half-size ($\ell=2b$), iteration stride, ring light-cone steps, reset count $\lfloor T_2/b\rfloor$, and DU reference & \hyperref[sec:ring]{Sec.~\ref*{sec:ring}} & \hyperref[thm:ring]{Thm.~\ref*{thm:ring}} \\
+$P_j$, $\delta_j$, $k(C)$, $f_q$, $L_t$ & Bond-$j$ same-site channel, Hilbert--Schmidt norm, Hessian constant, entropy multiplier, and log derivative $L_t(U)$ & \hyperref[sec:prefix]{Sec.~\ref*{sec:prefix}} & \hyperref[eq:kC_fq_R_HN]{Eq.~(\ref*{eq:kC_fq_R_HN})} \\
+$R(x)$, $H_N(f)$, $B_i$, $d_i$, $U$, $A'$ & Ratio $(1-x)/(1+x)$, effective length sum, prefix $S\cup[1,i]$, entropy increment, $v-t$, and adjoint image $\Phi^*(A)$ & \hyperref[sec:prefix]{Sec.~\ref*{sec:prefix}} & \hyperref[thm:prefix]{Thm.~\ref*{thm:prefix}} \\
+$e_j$, $H$, $w$, $w_\infty$, $V_A$, $M_i$, $b_0$, $b_i$ & Bond caps, variance length, exact transverse max $[1+R(c)H]^{-1}$, limit, Pauli-$A$ variance, prefix projections, and increments & \hyperref[sec:transverse]{Sec.~\ref*{sec:transverse}} & \hyperref[thm:transverse]{Thm.~\ref*{thm:transverse}} \\
+$P$ (prefix proj.), $a_0$, $A$ (gap mat.) & Prefix increment projector, overlap $\langle M,A\rangle$, and $N\times(N+1)$ reflection-gap matrix & \hyperref[sec:transverse]{Sec.~\ref*{sec:transverse}} & \hyperref[thm:transverse]{Thm.~\ref*{thm:transverse}} \\
+$B(x)$, $v_i$, $\varphi$, $g_*$, $F_\varphi$ & Fermionic reflection lift, localized mode amplitudes, common bath phase, spectral gap, and phased period $F_0 e^{i\varphi K}$ & \hyperref[sec:transverse]{Sec.~\ref*{sec:transverse}} & \hyperref[cor:allbasis]{Cor.~\ref*{cor:allbasis}} \\
+$X'$, $Y'$, $Z'$, $r_j$, $H_3$ & Bond-$1$ conjugated Paulis $W \sigma_1 W^\dagger$, step ratios $R(e_j)$, and tail sum from bond $3$ & \hyperref[sec:longobst]{Sec.~\ref*{sec:longobst}} & \hyperref[thm:longobst]{Thm.~\ref*{thm:longobst}} \\
+$g(\lambda)$, $K$, $Q$, $d_e$, $b$, $h$ & Poisson kernel $(1-c^2)/|\lambda-c|^2$, $(1+c)/(1-c)$, $(1+c^2)/(1-c^2)$, $-\log(1-e^2)$, $(1-\log 2)/2$, and convex $(x-1-\log x)_+$ & \hyperref[sec:free]{Sec.~\ref*{sec:free}} & \hyperref[eq:g_K_Q]{Eq.~(\ref*{eq:g_K_Q})} \\
+$\calV_N(c,e)$, $f_N$, $\zeta$, $a_N$, $D_N$, $z$ & Free longitudinal maximum, kernel $g/(N+g)$, bath cycle phase $e^{i\beta}$, and closed-form DU resolvent parameters & \hyperref[sec:free]{Sec.~\ref*{sec:free}} & \hyperref[thm:free]{Thm.~\ref*{thm:free}} \\
+$\gamma_{j,1}$, $\gamma_{j,2}$, $O$, $P$, $T_t$, $w_i$, $\calG_N$ & Jordan--Wigner Majoranas, $\SO(2N+2)$ period, impurity embedding, return block $P^T O^t P$, mode weights, and Gaussian maximum & \hyperref[sec:pairing]{Sec.~\ref*{sec:pairing}} & \hyperref[thm:pairing]{Thm.~\ref*{thm:pairing}} \\
+$\Lambda(e)$, $T_j(z)$, $f_j$, $g_j$, $p_j$, $A$ & Logarithmic scale $e^2\log(1/e)$, transfer matrix, transfer amplitudes, phase ratio, and resonance amplitude $A=10$ & \hyperref[sec:rs]{Sec.~\ref*{sec:rs}} & \hyperref[eq:transfer_T]{Eq.~(\ref*{eq:transfer_T})} \\
+$P_{2k}$, $\sigma_l$, $\alpha_j$, $t_m$, $D_*$ & Rudin--Shapiro polynomials, group signs, reflection profile, activation bonds, and total roots & \hyperref[sec:rs]{Sec.~\ref*{sec:rs}} & \hyperref[eq:alpha_def]{Eq.~(\ref*{eq:alpha_def})} \\
+$J_*$, $\calA(D)$, $q_j$, $S_N$, $\E_*$ & Scale $\min(N,e^{-2})$, Majorana form, Schur ratio, squared polynomial sum, tilted law & \hyperref[sec:threshold]{Sec.~\ref*{sec:threshold}} & \hyperref[thm:threshold]{Thm.~\ref*{thm:threshold}} \\
+\end{longtable}
+
+\end{document}

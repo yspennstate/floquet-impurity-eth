@@ -1,0 +1,315 @@
+{
+  "arxiv": {
+    "2404.11360": {
+      "id": "2404.11360v3",
+      "title": "Open-system eigenstate thermalization in a noninteracting integrable model",
+      "authors": [
+        "Krzysztof Ptaszynski",
+        "Massimiliano Esposito"
+      ],
+      "published": "2024-04-17",
+      "journal_ref": "Phys. Rev. E 111, 014129 (2025)",
+      "doi": "10.1103/PhysRevE.111.014129",
+      "summary": "Significant attention has been devoted to the problem of thermalization of observables in isolated quantum setups by individual eigenstates. Here, we address this issue from an open quantum system perspective, examining an isolated setup where a small system (specifically, a single fermionic level) is coupled to a macroscopic fermionic bath. We argue that in such a model, despite its full integrability, the system observables exhibit thermalizati"
+    },
+    "2407.19929": {
+      "id": "2407.19929v4",
+      "title": "Eigenstate Correlations in Dual-Unitary Quantum Circuits: Partial Spectral Form Factor",
+      "authors": [
+        "Felix Fritzsch",
+        "Maximilian F. I. Kieler",
+        "Arnd B\u00e4cker"
+      ],
+      "published": "2024-07-29",
+      "journal_ref": "Quantum 9, 1709 (2025)",
+      "doi": "10.22331/q-2025-04-17-1709",
+      "summary": "While the notion of quantum chaos is tied to random matrix spectral correlations, also eigenstate properties in chaotic systems are often assumed to be described by random matrix theory. Analytic insights into eigenstate correlations can be obtained by the recently introduced partial spectral form factor. Here, we study the partial spectral form factor in chaotic dual-unitary quantum circuits in the thermodynamic limit. We compute the latter for "
+    },
+    "2108.07742": {
+      "id": "2108.07742v2",
+      "title": "Thermalisation Dynamics and Spectral Statistics of Extended Systems with Thermalising Boundaries",
+      "authors": [
+        "Pavel Kos",
+        "Tomaz Prosen",
+        "Bruno Bertini"
+      ],
+      "published": "2021-08-17",
+      "journal_ref": "Phys. Rev. B 104, 214303 (2021)",
+      "doi": "10.1103/PhysRevB.104.214303",
+      "summary": "We study thermalisation and spectral properties of extended systems connected, through their boundaries, to a thermalising Markovian bath. Specifically, we consider periodically driven systems modelled by brickwork quantum circuits where a finite section (block) of the circuit is constituted by arbitrary local unitary gates while its complement, which plays the role of the bath, is dual-unitary. We show that the evolution of local observables and"
+    },
+    "1609.09776": {
+      "id": "1609.09776v1",
+      "title": "Weak eigenstate thermalization with large deviation bound",
+      "authors": [
+        "Takashi Mori"
+      ],
+      "published": "2016-09-30",
+      "journal_ref": "",
+      "doi": "",
+      "summary": "We investigate the eigenstate thermalization hypothesis (ETH) for a translationally invariant quantum spin system on the $d$-dimensional cubic lattice under the periodic boundary conditions. It is known that the ETH holds in this model for typical energy eigenstates in the sense that the standard deviation of the expectation values of a local observable in the energy eigenstates within the microcanonical energy shell vanishes in the thermodynamic"
+    },
+    "1904.02140": {
+      "id": "1904.02140v3",
+      "title": "Exact Correlation Functions for Dual-Unitary Lattice Models in 1+1 Dimensions",
+      "authors": [
+        "Bruno Bertini",
+        "Pavel Kos",
+        "Tomaz Prosen"
+      ],
+      "published": "2019-04-03",
+      "journal_ref": "Phys. Rev. Lett. 123, 210601 (2019)",
+      "doi": "10.1103/PhysRevLett.123.210601",
+      "summary": "We consider a class of quantum lattice models in $1+1$ dimensions represented as local quantum circuits that enjoy a particular \"dual-unitarity\" property. In essence, this property ensures that both the evolution \"in time\" and that \"in space\" are given in terms of unitary transfer matrices. We show that for this class of circuits, generically non-integrable, one can compute explicitly all dynamical correlations of local observables. Our result is"
+    },
+    "2112.05093": {
+      "id": "2112.05093v3",
+      "title": "Boundary Chaos",
+      "authors": [
+        "Felix Fritzsch",
+        "Toma\u017e Prosen"
+      ],
+      "published": "2021-12-09",
+      "journal_ref": "",
+      "doi": "10.1103/PhysRevE.106.014210",
+      "summary": "Scrambling in many-body quantum systems causes initially local observables to spread uniformly over the whole available Hilbert space under unitary dynamics, which in lattice systems causes exponential suppression of dynamical correlation functions with system size. Here, we present a perturbed free quantum circuit model, in which ergodicity is induced by an impurity interaction placed on the system's boundary, that allows for demonstrating the u"
+    },
+    "2504.08517": {
+      "id": "2504.08517v2",
+      "title": "Probes of Full Eigenstate Thermalization in Ergodicity-Breaking Quantum Circuits",
+      "authors": [
+        "Gabriel O. Alves",
+        "Felix Fritzsch",
+        "Pieter W. Claeys"
+      ],
+      "published": "2025-04-11",
+      "journal_ref": "Quantum 9, 1949 (2025)",
+      "doi": "10.22331/q-2025-12-15-1949",
+      "summary": "The eigenstate thermalization hypothesis (ETH) is the leading interpretation in our current understanding of quantum thermalization. Recent results uncovered strong connections between quantum correlations in thermalizing systems and the structure of free probability theory, leading to the notion of full ETH. However, most studies have been performed for ergodic systems and it is still unclear whether or how full ETH manifests in ergodicity-break"
+    },
+    "2103.11694": {
+      "id": "2103.11694v2",
+      "title": "Eigenstate thermalization in dual-unitary quantum circuits: Asymptotics of spectral functions",
+      "authors": [
+        "Felix Fritzsch",
+        "Toma\u017e Prosen"
+      ],
+      "published": "2021-03-22",
+      "journal_ref": "Phys. Rev. E 103, 062133 (2021)",
+      "doi": "10.1103/PhysRevE.103.062133",
+      "summary": "The eigenstate thermalization hypothesis provides to date the most successful description of thermalization in isolated quantum systems by conjecturing statistical properties of matrix elements of typical operators in the (quasi-)energy eigenbasis. Here we study the distribution of matrix elements for a class of operators in dual-unitary quantum circuits in dependence of the frequency associated with the corresponding eigenstates. We provide an e"
+    },
+    "2404.02199": {
+      "id": "2404.02199v2",
+      "title": "Normal weak eigenstate thermalization",
+      "authors": [
+        "Patrycja \u0141yd\u017cba",
+        "Rafa\u0142 \u015awi\u0119tek",
+        "Marcin Mierzejewski",
+        "Marcos Rigol",
+        "Lev Vidmar"
+      ],
+      "published": "2024-04-02",
+      "journal_ref": "Phys. Rev. B 110, 104202 (2024)",
+      "doi": "10.1103/PhysRevB.110.104202",
+      "summary": "Eigenstate thermalization has been numerically shown to occur for few-body observables in a wide range of nonintegrable models. For intensive sums of few-body observables, a weaker version of eigenstate thermalization known as weak eigenstate thermalization has been proved to occur in general. Here, we unveil a stricter weak eigenstate thermalization phenomenon that occurs in quadratic models exhibiting quantum chaos in the single-particle sector"
+    },
+    "2307.06755": {
+      "id": "2307.06755v2",
+      "title": "Quantum Many-Body Scars in Dual-Unitary Circuits",
+      "authors": [
+        "Leonard Logari\u0107",
+        "Shane Dooley",
+        "Silvia Pappalardi",
+        "John Goold"
+      ],
+      "published": "2023-07-13",
+      "journal_ref": "Phys. Rev. Lett., Vol. 132, Iss. 1, 2024, pp. 010401",
+      "doi": "10.1103/PhysRevLett.132.010401",
+      "summary": "Dual-unitary circuits are a class of quantum systems for which exact calculations of various quantities are possible, even for circuits that are nonintegrable. The array of known exact results paints a compelling picture of dual-unitary circuits as rapidly thermalizing systems. However, in this Letter, we present a method to construct dual-unitary circuits for which some simple initial states fail to thermalize, despite the circuits being \"maxima"
+    },
+    "2102.04146": {
+      "id": "2102.04146v3",
+      "title": "Complete entropic inequalities for quantum Markov chains",
+      "authors": [
+        "Li Gao",
+        "Cambyse Rouz\u00e9"
+      ],
+      "published": "2021-02-08",
+      "journal_ref": "",
+      "doi": "10.1007/s00205-022-01785-1",
+      "summary": "We prove that every GNS-symmetric quantum Markov semigroup on a finite dimensional matrix algebra satisfies a modified log-Sobolev inequality. In the discrete time setting, we prove that every finite dimensional GNS-symmetric quantum channel satisfies a strong data processing inequality with respect to its decoherence free part. Moreover, we establish the first general approximate tensorization property of relative entropy. This extends the famou"
+    },
+    "2001.08343": {
+      "id": "2001.08343v2",
+      "title": "Demonstrating a Continuous Set of Two-qubit Gates for Near-term Quantum Algorithms",
+      "authors": [
+        "B. Foxen",
+        "C. Neill",
+        "A. Dunsworth",
+        "P. Roushan",
+        "B. Chiaro",
+        "A. Megrant",
+        "J. Kelly",
+        "Zijun Chen",
+        "K. Satzinger",
+        "R. Barends",
+        "F. Arute",
+        "K. Arya",
+        "R. Babbush",
+        "D. Bacon",
+        "J. C. Bardin",
+        "S. Boixo",
+        "D. Buell",
+        "B. Burkett",
+        "Yu Chen",
+        "R. Collins",
+        "E. Farhi",
+        "A. Fowler",
+        "C. Gidney",
+        "M. Giustina",
+        "R. Graff",
+        "M. Harrigan",
+        "T. Huang",
+        "S. V. Isakov",
+        "E. Jeffrey",
+        "Z. Jiang",
+        "D. Kafri",
+        "K. Kechedzhi",
+        "P. Klimov",
+        "A. Korotkov",
+        "F. Kostritsa",
+        "D. Landhuis",
+        "E. Lucero",
+        "J. McClean",
+        "M. McEwen",
+        "X. Mi",
+        "M. Mohseni",
+        "J. Y. Mutus",
+        "O. Naaman",
+        "M. Neeley",
+        "M. Niu",
+        "A. Petukhov",
+        "C. Quintana",
+        "N. Rubin",
+        "D. Sank",
+        "V. Smelyanskiy",
+        "A. Vainsencher",
+        "T. C. White",
+        "Z. Yao",
+        "P. Yeh",
+        "A. Zalcman",
+        "H. Neven",
+        "John M. Martinis"
+      ],
+      "published": "2020-01-23",
+      "journal_ref": "Phys. Rev. Lett. 125, 120504 (2020)",
+      "doi": "10.1103/PhysRevLett.125.120504",
+      "summary": "Quantum algorithms offer a dramatic speedup for computational problems in machine learning, material science, and chemistry. However, any near-term realizations of these algorithms will need to be heavily optimized to fit within the finite resources offered by existing noisy quantum hardware. Here, taking advantage of the strong adjustable coupling of gmon qubits, we demonstrate a continuous two-qubit gate set that can provide a 3x reduction in c"
+    },
+    "math/0603093": {
+      "id": "math/0603093v1",
+      "title": "CMV matrices: Five years after",
+      "authors": [
+        "Barry Simon"
+      ],
+      "published": "2006-03-03",
+      "journal_ref": "",
+      "doi": "",
+      "summary": "CMV matrices are the unitary analog of Jacobi matrices; we review their general theory."
+    },
+    "2509.08060": {
+      "id": "2509.08060v1",
+      "title": "Free Cumulants and Full Eigenstate Thermalization from Boundary Scrambling",
+      "authors": [
+        "Felix Fritzsch",
+        "Gabriel O. Alves",
+        "Michael A. Rampp",
+        "Pieter W. Claeys"
+      ],
+      "published": "2025-09-09",
+      "journal_ref": "PRX Quantum 7, 043003 (2026)",
+      "doi": "10.1103/6n9v-b3b7",
+      "summary": "Out-of-time-order correlation functions (OTOCs) and their higher-order generalizations present important probes of quantum information dynamics and scrambling. We introduce a solvable many-body quantum model, which we term boundary scrambling, for which the full dynamics of higher-order OTOCs is analytically tractable. These dynamics support a decomposition into free cumulants and unify recent extensions of the eigenstate thermalization hypothesi"
+    },
+    "0804.4050": {
+      "id": "0804.4050v2",
+      "title": "Matchgates and classical simulation of quantum circuits",
+      "authors": [
+        "Richard Jozsa",
+        "Akimasa Miyake"
+      ],
+      "published": "2008-04-25",
+      "journal_ref": "Proc. R. Soc. A 464, 3089-3106 (2008)",
+      "doi": "10.1098/rspa.2008.0189",
+      "summary": "Let G(A,B) denote the 2-qubit gate which acts as the 1-qubit SU(2) gates A and B in the even and odd parity subspaces respectively, of two qubits. Using a Clifford algebra formalism we show that arbitrary uniform families of circuits of these gates, restricted to act only on nearest neighbour (n.n.) qubit lines, can be classically efficiently simulated. This reproduces a result originally proved by Valiant using his matchgate formalism, and subse"
+    },
+    "1912.00983": {
+      "id": "1912.00983v7",
+      "title": "Quasi-factorization and Multiplicative Comparison of Subalgebra-Relative Entropy",
+      "authors": [
+        "Nicholas LaRacuente"
+      ],
+      "published": "2019-12-02",
+      "journal_ref": "J. Math. Phys. 63, 122203 (2022)",
+      "doi": "10.1063/5.0053698",
+      "summary": "Purely multiplicative comparisons of quantum relative entropy are desirable but challenging to prove. We show such comparisons for relative entropies between comparable densities, including the relative entropy of a density with respect to its subalgebraic restriction. These inequalities are asymptotically tight in approaching known, tight inequalities as perturbation size approaches zero. Based on these results, we obtain a kind of inequality kn"
+    },
+    "1904.00578": {
+      "id": "1904.00578v3",
+      "title": "On the circle, Gaussian Multiplicative Chaos and Beta Ensembles match exactly",
+      "authors": [
+        "Reda Chhaibi",
+        "Joseph Najnudel"
+      ],
+      "published": "2019-04-01",
+      "journal_ref": "J. Eur. Math. Soc. (2025)",
+      "doi": "10.4171/JEMS/1700",
+      "summary": "We identify an equality between two objects arising from different contexts of mathematical physics: Kahane's Gaussian Multiplicative Chaos ($GMC^\u03b3$) on the circle, and the Circular Beta Ensemble $(C\u03b2E)$ from Random Matrix Theory. This is obtained via an analysis of related random orthogonal polynomials, making the approach spectral in nature. In order for the equality to hold, the simple relationship between coupling constants is $\u03b3= \\sqrt{\\frac"
+    },
+    "1909.08777": {
+      "id": "1909.08777v1",
+      "title": "Bounds on Rudin-Shapiro polynomials of arbitrary degree",
+      "authors": [
+        "Paul Balister"
+      ],
+      "published": "2019-09-19",
+      "journal_ref": "",
+      "doi": "",
+      "summary": "Let $P_{<n}(z)$ be the Rudin-Shapiro polynomial of degree $n-1$. We show that $|P_{<n}(z)|\\le \\sqrt{6n-2}-1$ for all $n\\ge0$ and $|z|=1$, confirming a longstanding conjecture. This bound is sharp in the case when $n=(2\\cdot 4^k+1)/3$ and $z=1$. We also show that for $n\\ge m\\ge0$, $|P_{<n}(z)-P_{<m}(z)|\\le \\sqrt{10(n-m)}$, which is asymptotically sharp in the sense that for any $\\varepsilon>0$ there exists $n>m\\ge0$ and $z$ with $|z|=1$ and $|P_{<"
+    },
+    "math-ph/0608002": {
+      "id": "math-ph/0608002v1",
+      "title": "Eigenvalue Statistics for CMV Matrices: From Poisson to Clock via Circular Beta Ensembles",
+      "authors": [
+        "Rowan Killip",
+        "Mihai Stoiciu"
+      ],
+      "published": "2006-07-31",
+      "journal_ref": "",
+      "doi": "",
+      "summary": "We study CMV matrices (a discrete one-dimensional Dirac-type operator) with random decaying coefficients. Under mild assumptions we identify the local eigenvalue statistics in the natural scaling limit. For rapidly decreasing coefficients, the eigenvalues have rigid spacing (like the numerals on a clock); in the case of slow decrease, the eigenvalues are distributed according to a Poisson process. For a certain critical rate of decay we obtain th"
+    }
+  },
+  "crossref": {
+    "10.1103/PhysRevLett.125.120504": {
+      "title": "Demonstrating a Continuous Set of Two-qubit Gates for Near-term Quantum Algorithms",
+      "container": "Physical Review Letters",
+      "volume": "125",
+      "page": "",
+      "issued": [
+        2020,
+        9,
+        15
+      ],
+      "authors": [
+        "B. Foxen",
+        "C. Neill",
+        "A. Dunsworth",
+        "P. Roushan",
+        "B. Chiaro",
+        "A. Megrant"
+      ]
+    }
+  }
+}
