@@ -19,7 +19,7 @@ This repository contains the manuscript, reproducible certified verification and
 ## Repository Contents
 
 - `tex/main.tex` — Self-contained LaTeX manuscript (with full linked Table of Notation).
-- `tex/main.pdf` — Compiled PDF manuscript.
+- [`tex/main.pdf`](tex/main.pdf) — Compiled PDF manuscript.
 - `tex/figures/*.pdf` — Six publication vector PDF figures (`fig1`--`fig6`).
 - `code/verify_and_plot.py` — Independent `python-flint` ARB + exact matrix / spin-Schur verification script regenerating all numerical checks and figures.
 - `data/verified_refs.json` and `data/verification_summary.json` — Live-verified bibliographic metadata and numerical certificate outputs.
